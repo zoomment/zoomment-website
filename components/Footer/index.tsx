@@ -15,6 +15,12 @@ const Footer = () => {
           <Link href="/donate" className="btn-pop btn-pop--ghost btn-pop--sm">
             Chip in
           </Link>
+          <p className={styles.author}>
+            Made by{" "}
+            <a href="https://tigransimonyan.com" target="_blank" rel="author noopener">
+              Tigran Simonyan
+            </a>
+          </p>
         </div>
         <nav className={`panel panel--plain ${styles.links}`} aria-label="Footer">
           <div>

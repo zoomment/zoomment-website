@@ -30,6 +30,18 @@
   margin-bottom: 6px;
 }
 
+.author {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #d9d4c6;
+}
+.author a {
+  color: var(--sheet);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .links {
   display: grid;
   grid-template-columns: 1fr 1fr;
