@@ -29,9 +29,9 @@ const Add: React.FC = () => {
       router.push('/dashboard');
     } catch (e: any) {
       setError(e.message);
+    } finally {
+      setLoading(false);
     }
-
-    setLoading(false);
   };
 
   return (

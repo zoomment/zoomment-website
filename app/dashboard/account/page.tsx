@@ -1,9 +1,10 @@
 'use client';
 import React, { useState } from 'react';
-import { Button, Popconfirm } from 'antd';
+import { Button, Popconfirm, message } from 'antd';
 import Title from 'antd/es/typography/Title';
 import Paragraph from 'antd/es/typography/Paragraph';
 import { request } from '@/utils/request-client';
+import { errorMessage } from '@/utils';
 import { useAuth } from '@/contexts/AuthContext';
 import { useRouter } from 'next/navigation';
 
@@ -14,15 +15,19 @@ const Account: React.FC = () => {
 
   const onDeleteAccount = async () => {
     setLoading(true);
+    try {
+      await request({
+        path: '/users',
+        method: 'DELETE',
+      });
 
-    await request({
-      path: '/users',
-      method: 'DELETE',
-    });
-
-    logout();
-    router.push('/');
-    setLoading(false);
+      logout();
+      router.push('/');
+    } catch (e) {
+      message.error(errorMessage(e));
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (

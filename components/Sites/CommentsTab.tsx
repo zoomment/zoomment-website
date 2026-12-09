@@ -1,8 +1,9 @@
 "use client";
 import { useState, useEffect, useCallback, useRef } from "react";
-import { Flex, List, Skeleton, Divider, Spin } from "antd";
+import { Flex, List, Skeleton, Divider, Spin, message } from "antd";
 import { TComment } from "@/types";
 import { request } from "@/utils/request-client";
+import { errorMessage } from "@/utils";
 import { Comment } from "./Comment";
 
 const COMMENTS_LIMIT = 10;
@@ -31,33 +32,55 @@ export const CommentsTab = ({ siteId }: Props) => {
     setLoadingMore(true);
     const newSkip = skip + COMMENTS_LIMIT;
 
-    const response = await request({
-      method: "GET",
-      path: `/comments/sites/${siteId}?skip=${newSkip}&limit=${COMMENTS_LIMIT}`,
-    });
+    try {
+      const response = await request({
+        method: "GET",
+        path: `/comments/sites/${encodeURIComponent(siteId)}?skip=${newSkip}&limit=${COMMENTS_LIMIT}`,
+      });
 
-    setComments((prev) => [...prev, ...(response.comments || [])]);
-    setHasMore(response.hasMore ?? false);
-    setSkip(newSkip);
-    setLoadingMore(false);
+      setComments((prev) => [...prev, ...(response.comments || [])]);
+      setHasMore(response.hasMore ?? false);
+      setSkip(newSkip);
+    } catch (e) {
+      // Stop the observer from retrying in a loop; the user can reload.
+      setHasMore(false);
+      message.error(errorMessage(e));
+    } finally {
+      setLoadingMore(false);
+    }
   }, [loadingMore, hasMore, skip, siteId]);
 
   useEffect(() => {
+    let cancelled = false;
+
     const fetchComments = async () => {
       setLoading(true);
       setSkip(0);
 
-      const response = await request({
-        method: "GET",
-        path: `/comments/sites/${siteId}?skip=0&limit=${COMMENTS_LIMIT}`,
-      });
+      try {
+        const response = await request({
+          method: "GET",
+          path: `/comments/sites/${encodeURIComponent(siteId)}?skip=0&limit=${COMMENTS_LIMIT}`,
+        });
+        if (cancelled) return;
 
-      setComments(response.comments || []);
-      setHasMore(response.hasMore ?? false);
-      setLoading(false);
+        setComments(response.comments || []);
+        setHasMore(response.hasMore ?? false);
+      } catch (e) {
+        if (cancelled) return;
+        setComments([]);
+        setHasMore(false);
+        message.error(errorMessage(e));
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
     };
 
     fetchComments();
+
+    return () => {
+      cancelled = true;
+    };
   }, [siteId]);
 
   useEffect(() => {

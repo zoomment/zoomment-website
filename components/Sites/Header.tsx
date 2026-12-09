@@ -1,10 +1,11 @@
 "use client";
 import { useState, useCallback } from "react";
-import { Button, Flex, Dropdown, theme } from "antd";
+import { Button, Flex, Dropdown, Modal, message, theme } from "antd";
 import Title from "antd/es/typography/Title";
 import { MoreOutlined } from "@ant-design/icons";
 import { TSite } from "@/types";
 import { request } from "@/utils/request-client";
+import { errorMessage } from "@/utils";
 
 type Props = {
   site: TSite;
@@ -21,15 +22,30 @@ export const Header = ({ site, onDelete }: Props) => {
 
   const onDeleteSite = useCallback(async () => {
     setLoading(true);
-
-    await request({
-      method: "DELETE",
-      path: `/sites/${siteId}`,
-    });
-
-    onDelete(siteId);
-    setLoading(false);
+    try {
+      await request({
+        method: "DELETE",
+        path: `/sites/${encodeURIComponent(siteId)}`,
+      });
+      onDelete(siteId);
+    } catch (e) {
+      message.error(errorMessage(e));
+    } finally {
+      setLoading(false);
+    }
   }, [siteId, onDelete]);
+
+  const confirmDeleteSite = useCallback(() => {
+    Modal.confirm({
+      title: `Delete ${site.domain}?`,
+      content:
+        "This removes the site from your dashboard. This can't be undone.",
+      okText: "Delete site",
+      okButtonProps: { danger: true },
+      cancelText: "Cancel",
+      onOk: onDeleteSite,
+    });
+  }, [site.domain, onDeleteSite]);
 
   return (
     <Flex
@@ -55,14 +71,19 @@ export const Header = ({ site, onDelete }: Props) => {
           items: [
             {
               key: "1",
-              onClick: () => window.open(`/rss/${site.domain}`, "_blank"),
+              onClick: () =>
+                window.open(
+                  `/rss/${encodeURIComponent(site.domain)}`,
+                  "_blank",
+                  "noopener,noreferrer"
+                ),
               label: "Get RSS feed",
             },
             { type: "divider" as const },
             {
               key: "4",
               danger: true,
-              onClick: () => onDeleteSite(),
+              onClick: confirmDeleteSite,
               label: "Delete site",
             },
           ],

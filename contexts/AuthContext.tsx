@@ -5,6 +5,9 @@ import {
   useState,
   ReactNode,
   useEffect,
+  useCallback,
+  useMemo,
+  useSyncExternalStore,
 } from "react";
 import { TUser } from "@/types";
 import { jwtDecode, JwtPayload } from "jwt-decode";
@@ -21,31 +24,58 @@ type AuthContextType = {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
+const INVALID_TOKEN = Symbol("invalid-token");
+
+const noopSubscribe = () => () => {};
+
+const clearTokenCookie = () => {
+  deleteCookie("zoommentToken");
+  deleteCookie("zoommentToken", {
+    path: "/",
+    domain: `.${window.location.hostname}`,
+  });
+};
+
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const token = getCookie("zoommentToken");
 
-  const [user, setUser] = useState<User>(null);
-  const [loading, setLoading] = useState(true);
+  // false during SSR and hydration, true afterwards: the cookie is only
+  // readable on the client, so we stay "loading" until then.
+  const isClient = useSyncExternalStore(
+    noopSubscribe,
+    () => true,
+    () => false
+  );
 
+  // Explicit login()/logout() calls take precedence over the cookie.
+  const [override, setOverride] = useState<{ user: User } | null>(null);
+
+  const decoded = useMemo(() => {
+    if (!isClient || !token) return null;
+    try {
+      return jwtDecode(token) as JwtPayload & TUser;
+    } catch {
+      return INVALID_TOKEN;
+    }
+  }, [isClient, token]);
+
+  // Malformed token: drop it and continue as a logged-out visitor.
   useEffect(() => {
-    setLoading(false);
-    if (!token) return;
+    if (decoded === INVALID_TOKEN) clearTokenCookie();
+  }, [decoded]);
 
-    setUser(jwtDecode(token) as JwtPayload & TUser);
-  }, [token]);
+  const tokenUser: User = decoded === INVALID_TOKEN ? null : decoded;
+  const user = override ? override.user : tokenUser;
+  const loading = !isClient;
 
-  const login = (userDetails: User) => {
-    setUser(userDetails);
-  };
+  const login = useCallback((userDetails: User) => {
+    setOverride({ user: userDetails });
+  }, []);
 
-  const logout = () => {
-    deleteCookie("zoommentToken");
-    deleteCookie("zoommentToken", {
-      path: "/",
-      domain: `.${window.location.hostname}`,
-    });
-    setUser(null);
-  };
+  const logout = useCallback(() => {
+    clearTokenCookie();
+    setOverride({ user: null });
+  }, []);
 
   return (
     <AuthContext.Provider value={{ user, login, loading, logout }}>

@@ -1,39 +1,43 @@
 import { MetadataRoute } from 'next';
 import { getAllPosts } from '@/utils/blogApi';
 
+const BASE_URL = 'https://zoomment.com';
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const posts = await getAllPosts();
+  const posts = getAllPosts();
+
+  // The blog index changes whenever the newest post is published.
+  const latestPostDate = posts[0] ? new Date(posts[0].date) : undefined;
+
+  const postEntries: MetadataRoute.Sitemap = posts.map((post) => ({
+    url: `${BASE_URL}/blog/${post.slug}`,
+    lastModified: new Date(post.date),
+    changeFrequency: 'monthly',
+    priority: 0.8,
+  }));
 
   return [
     {
-      url: 'https://zoomment.com',
-      lastModified: new Date(),
+      url: BASE_URL,
       changeFrequency: 'yearly',
       priority: 1,
     },
     {
-      url: 'https://zoomment.com/blog',
-      lastModified: new Date(),
+      url: `${BASE_URL}/blog`,
+      ...(latestPostDate ? { lastModified: latestPostDate } : {}),
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
-      url: 'https://zoomment.com/donate',
-      lastModified: new Date(),
+      url: `${BASE_URL}/donate`,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
-      url: 'https://zoomment.com/benefits',
-      lastModified: new Date(),
+      url: `${BASE_URL}/benefits`,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
-    ...(posts.map((post) => ({
-      url: `https://zoomment.com/blog/${post.slug}`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    })) as MetadataRoute.Sitemap),
+    ...postEntries,
   ];
 }

@@ -1,6 +1,11 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import AntdProvider from '@/components/AntdProvider';
+
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
 
 const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
   return (

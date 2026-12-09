@@ -1,8 +1,9 @@
 "use client";
 import { useState, useEffect } from "react";
-import { Flex, List, Skeleton, Divider, Tooltip } from "antd";
+import { Flex, List, Skeleton, Divider, Tooltip, message } from "antd";
 import { EyeOutlined } from "@ant-design/icons";
 import { request } from "@/utils/request-client";
+import { errorMessage } from "@/utils";
 
 type PageView = {
   pageId: string;
@@ -18,19 +19,33 @@ export const PagesTab = ({ domain }: Props) => {
   const [pages, setPages] = useState<PageView[]>([]);
 
   useEffect(() => {
+    let cancelled = false;
+
     const fetchPages = async () => {
       setLoading(true);
 
-      const response = await request({
-        method: "GET",
-        path: `/visitors/domain?domain=${domain}`,
-      });
-
-      setPages(response.pages || []);
-      setLoading(false);
+      try {
+        // request-client sends the token header; the API requires it here.
+        const response = await request({
+          method: "GET",
+          path: `/visitors/domain?domain=${encodeURIComponent(domain)}`,
+        });
+        if (cancelled) return;
+        setPages(response.pages || []);
+      } catch (e) {
+        if (cancelled) return;
+        setPages([]);
+        message.error(errorMessage(e));
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
     };
 
     fetchPages();
+
+    return () => {
+      cancelled = true;
+    };
   }, [domain]);
 
   if (loading) {

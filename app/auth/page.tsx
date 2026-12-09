@@ -1,8 +1,9 @@
 'use client';
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Button, Input, Form } from 'antd';
+import { Button, Input, Form, message } from 'antd';
 import { request } from '@/utils/request-client';
+import { errorMessage } from '@/utils';
 import styles from './auth.module.css';
 
 const Auth: React.FC = () => {
@@ -12,15 +13,20 @@ const Auth: React.FC = () => {
 
   const onFinish = async (values: any) => {
     setLoading(true);
-    await request({
-      path: '/users/auth',
-      method: 'POST',
-      data: values,
-    });
+    try {
+      await request({
+        path: '/users/auth',
+        method: 'POST',
+        data: values,
+      });
 
-    setEmail(values.email);
-    setSubmitted(true);
-    setLoading(false);
+      setEmail(values.email);
+      setSubmitted(true);
+    } catch (e) {
+      message.error(errorMessage(e));
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (

@@ -1,4 +1,4 @@
-import { getAllPosts, getPostBySlug } from "@/utils/blogApi";
+import { getAllPosts, getPublishedPostBySlug } from "@/utils/blogApi";
 import { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -8,14 +8,17 @@ import dayjs from "dayjs";
 import styles from "./post.module.css";
 
 type Params = {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 };
+
+// Only the posts known at build time exist; anything else is a 404.
+export const dynamicParams = false;
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
-  const post = getPostBySlug(slug);
+  const post = getPublishedPostBySlug(slug);
 
   if (!post) {
     return notFound();
@@ -39,7 +42,7 @@ export async function generateStaticParams() {
 
 export default async function Post({ params }: Params) {
   const { slug } = await params;
-  const post = getPostBySlug(slug);
+  const post = getPublishedPostBySlug(slug);
 
   if (!post) {
     return notFound();

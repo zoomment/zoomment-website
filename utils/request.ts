@@ -5,13 +5,26 @@ export type Options = {
   headers?: object;
 };
 
+export class ApiError extends Error {
+  status: number;
+
+  constructor(message: string, status: number) {
+    super(message);
+    this.name = 'ApiError';
+    this.status = status;
+  }
+}
+
+export const isAuthError = (e: unknown): e is ApiError =>
+  e instanceof ApiError && (e.status === 401 || e.status === 403);
+
 export const request = async ({
   path = '',
   method = 'GET',
   data = null,
   headers = {},
 }: Options) => {
-  const options: any = {
+  const options: RequestInit = {
     method: method,
     headers: {
       'Content-Type': 'application/json',
@@ -23,18 +36,31 @@ export const request = async ({
     options.body = JSON.stringify(data);
   }
 
-  const response = await fetch(
-    `${process.env.NEXT_PUBLIC_API_URL}${path}`,
-    options
-  );
-
+  let response: Response;
   try {
-    const json = await response.json();
-    if (!response.ok) {
-      throw new Error(json.message);
-    }
-    return json;
-  } catch (e: any) {
-    throw new Error(e.message || 'Something went wrong!');
+    response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}${path}`, options);
+  } catch {
+    throw new ApiError('Could not reach the server. Please try again.', 0);
   }
+
+  let json: any = null;
+  try {
+    json = await response.json();
+  } catch {
+    // Non-JSON body (e.g. a proxy error page).
+  }
+
+  if (!response.ok) {
+    throw new ApiError(
+      (json && typeof json.message === 'string' && json.message) ||
+        'Something went wrong!',
+      response.status
+    );
+  }
+
+  if (json === null) {
+    throw new ApiError('Something went wrong!', response.status);
+  }
+
+  return json;
 };

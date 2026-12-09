@@ -1,9 +1,10 @@
 "use client";
 import { useState, useCallback } from "react";
-import { Button, List, Avatar, Dropdown } from "antd";
+import { Button, List, Avatar, Dropdown, message } from "antd";
 import { MoreOutlined } from "@ant-design/icons";
 import { TComment } from "@/types";
 import { request } from "@/utils/request-client";
+import { decodeEntities, errorMessage, safeHttpUrl } from "@/utils";
 import dayjs from "dayjs";
 
 type Props = {
@@ -14,17 +15,24 @@ type Props = {
 export const Comment = ({ comment, onDelete }: Props) => {
   const [loading, setLoading] = useState(false);
 
+  // pageUrl comes from whoever posted the comment: only link http(s) URLs.
+  const pageUrl = safeHttpUrl(comment.pageUrl);
+  const createdAt = dayjs(comment.createdAt).format("HH:mm - DD MMM YYYY");
+
   const onDeleteComment = useCallback(
     async (comment: TComment) => {
       setLoading(true);
-
-      await request({
-        method: "DELETE",
-        path: `/comments/${comment._id}?secret=${comment.secret}`,
-      });
-
-      onDelete(comment._id);
-      setLoading(false);
+      try {
+        await request({
+          method: "DELETE",
+          path: `/comments/${encodeURIComponent(comment._id)}?secret=${encodeURIComponent(comment.secret)}`,
+        });
+        onDelete(comment._id);
+      } catch (e) {
+        message.error(errorMessage(e));
+      } finally {
+        setLoading(false);
+      }
     },
     [onDelete]
   );
@@ -42,7 +50,10 @@ export const Comment = ({ comment, onDelete }: Props) => {
             items: [
               {
                 key: "1",
-                onClick: () => window.open(comment.pageUrl, "_blank"),
+                disabled: !pageUrl,
+                onClick: () => {
+                  if (pageUrl) window.open(pageUrl, "_blank", "noopener,noreferrer");
+                },
                 label: "Open page",
               },
               { type: "divider" as const },
@@ -60,18 +71,29 @@ export const Comment = ({ comment, onDelete }: Props) => {
       ]}
     >
       <List.Item.Meta
-        title={comment.author}
+        title={decodeEntities(comment.author)}
         avatar={
           <Avatar
-            src={`https://www.gravatar.com/avatar/${comment.gravatar}?d=monsterid`}
+            src={`https://www.gravatar.com/avatar/${encodeURIComponent(comment.gravatar ?? "")}?d=monsterid`}
           />
         }
         description={
           <>
-            <a style={{ fontSize: 12 }} target="_blank" href={comment.pageUrl}>
-              {dayjs(comment.createdAt).format("HH:mm - DD MMM YYYY")}
-            </a>
-            <div>{comment.body}</div>
+            {pageUrl ? (
+              <a
+                style={{ fontSize: 12 }}
+                target="_blank"
+                rel="noopener noreferrer"
+                href={pageUrl}
+              >
+                {createdAt}
+              </a>
+            ) : (
+              <span style={{ fontSize: 12 }}>{createdAt}</span>
+            )}
+            <div>
+              {decodeEntities(comment.body)}
+            </div>
           </>
         }
       />
