@@ -29,7 +29,10 @@ export default function Home() {
         </h1>
         <p className={styles.promise}>
           Free, open-source comments for any website. Paste one snippet, and
-          readers can reply without a GitHub account.
+          readers can reply without a GitHub account.{" "}
+          <a href="#try-it" className={styles.jump}>
+            Try the live widget ↓
+          </a>
         </p>
       </section>
 
@@ -98,17 +101,28 @@ export default function Home() {
         />
       </svg>
 
-      <section className={`panel panel--plain ${styles.live}`} aria-labelledby="live-title">
+      <section id="try-it" className={styles.live} aria-labelledby="live-title">
         <div className={styles.liveHead}>
-          <h2 id="live-title" className="display display--lg">
-            4. Your turn. <mark>It&apos;s live.</mark>
+          <h2 id="live-title" className="caption caption--inline">
+            4. Your turn. It&apos;s live.
           </h2>
-          <p>
-            The widget below is Zoomment running on this page. Leave a comment
-            or a reaction and see exactly what your readers will get.
+          <p className={styles.liveIntro}>
+            This is Zoomment running on this page. Leave a comment or a
+            reaction and see exactly what your readers will get.
           </p>
         </div>
-        <Widget />
+        <div className={styles.screen}>
+          <div className={styles.screenBar}>
+            <i />
+            <i />
+            <i />
+            <span>zoomment.com</span>
+            <b className={styles.onAir}>Live</b>
+          </div>
+          <div className={styles.screenBody}>
+            <Widget />
+          </div>
+        </div>
       </section>
 
       <p className={`caption caption--inline ${styles.meanwhile}`}>

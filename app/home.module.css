@@ -142,21 +142,99 @@
 
 /* ---------- live widget ---------- */
 
+/* The one un-comic thing on the page: a plain white browser window holding
+   the real widget at a real blog-column width. The panel stays quiet so the
+   product carries the weight. */
 .live {
-  padding: 40px 48px;
+  scroll-margin-top: 70px;
 }
 .liveHead {
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 32px;
-  padding-bottom: 24px;
-  border-bottom: 3px solid var(--ink);
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 18px;
 }
-.liveHead p {
-  max-width: 420px;
+.liveHead h2 {
+  margin: 0;
+  flex: none;
+}
+.liveIntro {
+  max-width: 52ch;
+  margin: 0;
   font-size: 17px;
   line-height: 1.5;
+}
+.screen {
+  background: #fff;
+  border: var(--border-heavy);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px -18px rgba(20, 20, 20, 0.35);
+}
+.screenBar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-bottom: 3px solid var(--ink);
+  background: var(--sheet);
+  font: 13px/1 ui-monospace, Menlo, monospace;
+  color: var(--ink-soft);
+}
+.screenBar i {
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+}
+.screenBar span {
+  margin-left: 10px;
+}
+.onAir {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font: 700 12px/1 var(--font-display), sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--magenta);
+}
+.onAir::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--magenta);
+  animation: on-air 1.6s var(--ease-out) infinite;
+}
+@keyframes on-air {
+  0% {
+    box-shadow: 0 0 0 0 rgba(214, 0, 111, 0.45);
+  }
+  100% {
+    box-shadow: 0 0 0 9px rgba(214, 0, 111, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .onAir::before {
+    animation: none;
+  }
+}
+.screenBody {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 36px 32px 28px;
+  font-size: 16px;
+}
+.screenBody > div {
+  margin-top: 0;
+}
+
+.jump {
+  display: inline-block;
+  margin-top: 10px;
+  font-weight: 700;
 }
 
 .meanwhile {
@@ -326,13 +404,16 @@
   .p2 {
     grid-row: auto;
   }
-  .live {
-    padding: 24px 18px;
-  }
   .liveHead {
     flex-direction: column;
     align-items: flex-start;
     gap: 12px;
+  }
+  .liveIntro {
+    font-size: 16px;
+  }
+  .screenBody {
+    padding: 24px 14px 18px;
   }
   .tail {
     height: 56px;
