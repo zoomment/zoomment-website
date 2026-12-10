@@ -7,9 +7,9 @@ import "normalize.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Zoomment: Empower Your Website with Open Source Commenting Widget",
+  title: "Zoomment: free, open-source comments for any website",
   description:
-    "Enhance engagement on your Static Site Generated (SSG) website effortlessly with Zoomment, an open-source commenting widget. Easily embed Zoomment to receive and manage comments, fostering community interaction seamlessly.",
+    "Add comments to a static site, blog or web app with one snippet. Readers don't need a GitHub account. No ads, no paid plans, open source.",
   other: {
     zoomment: "65e5027029aeb252fcaae656",
   },

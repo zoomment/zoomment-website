@@ -1,59 +1,77 @@
 ---
-title: "A Guide to Zoomment Widget Configuration"
-excerpt: "Zoomment, an innovative open-source commenting platform, is not just about fostering engaging discussions on your website; it's about doing so in a way that perfectly aligns with your site's aesthetic, audience's language preferences, and the tone of interaction you wish to establish. Through its versatile configuration options, Zoomment allows for a high degree of customization, ensuring that integrating a comments section doesn't mean compromising on your site's unique identity."
+title: "Zoomment Widget Options: Every data- Attribute Explained"
+excerpt: "The widget has five settings, all set with data- attributes on the div: theme, language, avatar style, emoji reactions and page views. Here is what each one does, plus how to connect your site to moderate comments."
 coverImage: ""
 date: "2024-03-15T05:35:07.322Z"
 ogImage:
   url: ""
 ---
 
-Zoomment, an innovative open-source commenting platform, is not just about fostering engaging discussions on your website; it's about doing so in a way that perfectly aligns with your site's aesthetic, audience's language preferences, and the tone of interaction you wish to establish. Through its versatile configuration options, Zoomment allows for a high degree of customization, ensuring that integrating a comments section doesn't mean compromising on your site's unique identity. Let's dive into the key configuration options that make Zoomment so adaptable:
+Everything about the widget is set with `data-` attributes on the `<div id="zoomment">`. There are five of them, and all are optional:
 
-#### Theme Customization
+```html
+<div
+  id="zoomment"
+  data-theme="light"
+  data-language="en"
+  data-gravatar="monsterid"
+  data-emotions="❤️,😀,🪄,🥸,💡,🤔,💩,😢"
+  data-visitors="true"
+></div>
+<script src="https://cdn.zoomment.com/zoomment.min.js"></script>
+```
 
-Zoomment offers three theme options to seamlessly blend with your website's design:
+If you change an attribute with JavaScript after the page loads, for example when a visitor switches your site to dark mode, the widget picks up the new value straight away.
 
-- `light`: Ideal for websites with a bright, airy design, the light theme offers a clean and unobtrusive look.
-- `dark`: Perfect for sites with a darker color scheme, this theme ensures that the comments section melds smoothly with your existing design aesthetics.
-- `black`: For those who prefer an ultra-modern, high-contrast look, the black theme provides a striking backdrop for user comments.
+#### data-theme
 
-Configuring the theme is as simple as setting the `data-theme` attribute in your Zoomment widget code to either `light`, `dark`, or `black`.
+`light` (the default), `dark` or `black`. Use `dark` for dark grey pages and `black` for pages with a pure black background. Any other value falls back to `light`.
 
-#### Language Support
+#### data-language
 
-To ensure inclusivity and accessibility, Zoomment supports multiple languages, allowing users from around the globe to interact comfortably in their native tongue. Currently, Zoomment offers support for:
+Sets the language of the widget's buttons and messages. It doesn't translate comments. Seven languages are available:
 
-- `en` - English
-- `hy` - Armenian
-- `hyw` - Western Armenian
-- `ru` - Russian
-- `zh` - Chinese
+- `en`: English (the default)
+- `hy`: Armenian
+- `hyw`: Western Armenian
+- `ru`: Russian
+- `zh`: Chinese
+- `es`: Spanish
+- `ar`: Arabic. The widget switches to right-to-left layout.
 
-By setting the `data-language` attribute, you can make your comments section welcoming to a wider audience, fostering a global community of interaction.
+Want another language? The translations are plain JSON files in the [widget repository](https://github.com/zoomment), and pull requests are welcome.
 
-If you're multilingual and passionate about making the web a more inclusive space, consider contributing translations to Zoomment. Your efforts can help make the platform even more accessible to users worldwide, enhancing the global reach and usability of Zoomment.
+#### data-gravatar
 
-#### Emoji Reactions
+Avatars come from [Gravatar](https://gravatar.com), based on the commenter's email. This attribute picks what to show for people who don't have a Gravatar. The default is `monsterid`. The value is passed straight to Gravatar, so any of its styles work:
 
-Emojis have become a language of their own in digital communication, offering a way to express reactions and emotions succinctly. Zoomment allows you to customize the set of emojis available for reactions in your comments section. Whether you want to keep it classic with thumbs-up and hearts or get creative with a unique mix of expressions, Zoomment has you covered. Simply list your chosen emojis separated by commas in the `data-emotions` attribute. If you prefer a more traditional comments section without emoji reactions, leaving this attribute empty will disable the feature.
+- `mp`: a grey silhouette
+- `identicon`: a geometric pattern
+- `monsterid`: a little monster
+- `wavatar`: a cartoon face
+- `retro`: an 8-bit pixel face
+- `robohash`: a robot
+- `blank`: nothing, just an empty space
 
-#### Gravatar
+Each generated avatar is based on the email, so the same person gets the same picture every time.
 
-Gravatar is a service that provides users with a globally recognized avatar linked to their email address. When users comment on a platform integrated with Gravatar, their chosen avatar automatically appears beside their comment, adding a layer of identity and personalization.
+#### data-emotions
 
-The `data-gravatar` attribute in Zoomment allows you to specify a default avatar placeholder for cases where a user’s Gravatar does not exist. This ensures that every comment has a visual identifier, even when the user hasn’t set up a Gravatar. Here are the configuration options available for `data-gravatar`:
+The emoji readers can use to react to the page, separated by commas. Use any emoji you like, in any order. Duplicates are ignored. Each reader can pick one reaction per page and change it later.
 
-- `404`: Do not load any image if none is associated with the email hash. Instead, return an HTTP 404 (File Not Found) response. This option is best for those who prefer not to display any avatar unless explicitly set by the user.
-- `mp` (mystery-person): Displays a simple, cartoon-style silhouetted outline of a person. This generic avatar is a great choice for maintaining anonymity while providing a visual placeholder.
-- `identicon`: Generates a geometric pattern based on the user's email hash. Each identicon is unique, offering a personalized touch without revealing identity.
-- `monsterid`: Creates a fun, generated ‘monster’ avatar with different colors, faces, etc. This option adds a playful element to the comments section.
-- `wavatar`: Produces generated faces with differing features and backgrounds, providing a whimsical yet personal avatar option.
-- `retro`: Delivers awesome generated, 8-bit arcade-style pixelated faces, appealing to fans of vintage video games and nostalgia.
-- `robohash`: Generates a robot avatar with different colors, faces, etc. It’s a futuristic and creative option for tech enthusiasts.
-- `blank`: Displays a transparent PNG image. This minimalistic approach is unobtrusive, keeping the focus on the comment content.
+Leave the attribute out, or set it to an empty string, to hide the reactions bar.
 
-#### Page Views
+#### data-visitors
 
-Zoomment includes a built-in page view tracking feature that allows you to display how many visitors have viewed a particular page. This can be useful for showing content popularity and engagement metrics to your readers.
+Set it to `"true"` to show how many people have viewed the page above the comments. Each browser counts once per page. Any other value, or no attribute, hides the count.
 
-To enable page view tracking, simply add the `data-visitors="true"` attribute to your Zoomment widget code.
+#### Moderating comments
+
+Comments appear as soon as they're posted. To manage them, connect your site to your account. You do this from inside the widget on your own site:
+
+1. Click **Sign in** in the widget and enter the 6-digit code we email you. No password needed.
+2. Open the account menu and choose **Connect this site**.
+3. Copy the `<meta name="zoomment" …>` tag it shows you into the `<head>` of your homepage and publish the change.
+4. Paste your homepage URL into the widget and verify it.
+
+Once your site is connected, a **Dashboard** button appears in the widget, but only for you. It lists your pages with their views and comment counts. You can search all comments, delete any of them (with a few seconds to undo), and find your site's RSS feed. You'll also get an email whenever someone comments.

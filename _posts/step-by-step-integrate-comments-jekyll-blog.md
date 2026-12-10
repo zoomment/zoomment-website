@@ -1,25 +1,21 @@
 ---
-title: 'Step-by-Step Guide to Integrating a Comments Section in Your Jekyll Blog'
-excerpt: 'Incorporating a comment widget like Zoomment into your Jekyll website can significantly enhance user engagement by allowing visitors to leave comments on your posts. This guide will walk you through the steps to insert the provided Zoomment widget code into a Jekyll template, enabling a comments section on your site.'
+title: 'How to Add Comments to a Jekyll Blog'
+excerpt: 'Jekyll builds static pages, so it has no comments of its own. Here is how to add Zoomment to your post layout in a few minutes, with no plugin and no server.'
 coverImage: ''
 date: '2024-03-11T08:00:00.322Z'
 ogImage:
   url: ''
 ---
 
-Incorporating a comment widget like Zoomment into your Jekyll website can significantly enhance user engagement by allowing visitors to leave comments on your posts. This guide will walk you through the steps to insert the provided Zoomment widget code into a Jekyll template, enabling a comments section on your site.
+Jekyll builds plain static pages, so there's nowhere to store comments. Zoomment stores them for you: you add one snippet to your post layout and every post gets a comment section.
 
-#### Step 1: Choose the Right Place in Your Template
+#### 1. Open your post layout
 
-First, you need to decide where you want the comments section to appear on your Jekyll site. Common places include at the bottom of a blog post or a dedicated comments section on a page. For this guide, we'll assume you want to add it to the bottom of each blog post.
+Most themes render posts with `_layouts/post.html`. If your theme comes from a gem, the file isn't in your project yet. Run `bundle info --path <theme-name>` to find the theme folder, then copy `_layouts/post.html` from there into your own `_layouts` folder. Your copy takes priority.
 
-#### Step 2: Edit Your Post Layout Template
+#### 2. Paste the snippet
 
-Jekyll uses layouts to define the structure of different types of pages on your site. To add the comments section to all blog posts, you'll need to edit the layout file used by your posts, typically found in `_layouts/post.html`.
-
-#### Step 3: Insert the Zoomment Widget Code
-
-Open `_layouts/post.html` in your text editor and scroll to the location where you want the comments section to appear. Paste the provided Zoomment widget code snippet at that location.
+Put this where the comments should appear, usually right after `{{ content }}`:
 
 ```html
 <div
@@ -28,18 +24,17 @@ Open `_layouts/post.html` in your text editor and scroll to the location where y
   data-language="en"
   data-gravatar="monsterid"
   data-emotions="❤️,😀,🪄,🥸,💡,🤔,💩,😢"
+  data-visitors="true"
 ></div>
 <script src="https://cdn.zoomment.com/zoomment.min.js"></script>
 ```
 
-#### Step 4: Customize the Widget (Optional)
+The widget creates a separate thread for each page URL, so you only need to add it once to the layout.
 
-You may customize the widget's appearance and functionality by modifying the `data-` attributes within the div tag. For instance, you can change the `data-theme` attribute to "dark" for a dark mode theme or modify the `data-language` attribute as needed for your audience.
+#### 3. Check it locally
 
-#### Step 5: Test the Widget
+Run `bundle exec jekyll serve`, open any post, and you should see the reactions bar and the comment box. Post a test comment to make sure it works.
 
-After saving your changes, it's important to test the widget to ensure it's working correctly. Build your Jekyll site locally using the command `bundle exec jekyll` serve and navigate to one of your posts to see the comments section in action.
+#### After it's live
 
-#### Conclusion
-
-Adding a comments section to your Jekyll site using the Zoomment widget can greatly increase engagement and provide valuable feedback from your audience. By following the steps outlined in this guide, you can easily integrate Zoomment into your site, enhancing your visitors' experience. Remember to customize the widget according to your site's theme and audience preferences for the best results.
+Comments work as soon as the page is published. To moderate them and get an email for each new comment, connect the site: click **Sign in** in the widget, enter the code we email you, then choose **Connect this site** and follow the steps. There's more on that, and on every `data-` option, in the [configuration guide](/blog/guide-zoomment-widget-configuration).

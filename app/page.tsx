@@ -11,12 +11,12 @@ const GUIDES = [
 ];
 
 const EXTRAS = [
-  { word: "❤️ 😀 💡", label: "Emoji reactions, your own set" },
-  { word: "Replies", label: "Threaded replies" },
-  { word: "Ding!", label: "Email when someone comments" },
+  { word: "❤️ 😀 💡", label: "Emoji reactions, you pick the set" },
+  { word: "Replies", label: "Readers can answer each other" },
+  { word: "Ding!", label: "An email when someone comments" },
   { word: "RSS", label: "A feed of every new comment" },
   { word: "Views", label: "Page view counts" },
-  { word: "Moderate", label: "A dashboard to look after it all" },
+  { word: "Moderate", label: "Search and delete, right in the widget" },
 ];
 
 export default function Home() {
@@ -161,8 +161,9 @@ export default function Home() {
             Wait, I can just… comment?
           </span>
           <p className={styles.copy}>
-            Your readers aren&apos;t all developers. They type a name and a
-            comment, and that&apos;s it.
+            Your readers aren&apos;t all developers. They type a name, an
+            email and a comment, and that&apos;s it. Their email stays
+            private.
           </p>
         </div>
 

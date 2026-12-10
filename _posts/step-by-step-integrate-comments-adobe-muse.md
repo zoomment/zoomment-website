@@ -1,22 +1,17 @@
 ---
-title: 'Integrating a Comments Section into Your Adobe Muse Website'
-excerpt: 'In the world of static site generators, Hugo is renowned for its speed and flexibility. However, incorporating dynamic features such as a comments section requires a bit of external help. This article will guide you through adding a customizable comments widget to your Hugo site, enhancing interactivity and engagement for your visitors.'
+title: 'How to Add Comments to an Adobe Muse Website'
+excerpt: 'Adobe stopped developing Muse in 2018, but plenty of Muse sites are still online. You can still add a comment section to one with an HTML embed.'
 coverImage: ''
 date: '2024-03-09T05:35:07.322Z'
 ogImage:
   url: ''
 ---
 
-Adobe Muse is a user-friendly tool for designing websites without the need to write code. Although Adobe discontinued Muse in 2020, many websites built with it are still active. One of the challenges Muse users face is integrating dynamic features like a comments section since Muse primarily focuses on static site design. This article provides a step-by-step guide on adding a comments section to your Adobe Muse website, enhancing user engagement and interaction.
+Adobe stopped developing Muse in 2018 and ended support in 2020, but plenty of Muse sites are still online. Muse can still embed custom HTML, and that's all Zoomment needs.
 
-#### Step 1: Preparing Your Muse Project
+#### 1. Insert an HTML object
 
-Open your Adobe Muse project and navigate to the page where you wish to add the comments section. This is usually a blog post or a page dedicated to user interaction.
-
-#### Step 2: Adding an HTML Object
-
-1.  From the Muse menu, select the Object menu, then choose Insert HTML.
-2.  A dialog box will appear. Paste the provided comments widget code snippet into this box.
+Open your project and go to the page that should have comments. Choose **Object → Insert HTML** and paste the snippet:
 
 ```html
 <div
@@ -25,26 +20,23 @@ Open your Adobe Muse project and navigate to the page where you wish to add the 
   data-language="en"
   data-gravatar="monsterid"
   data-emotions="❤️,😀,🪄,🥸,💡,🤔,💩,😢"
+  data-visitors="true"
 ></div>
 <script src="https://cdn.zoomment.com/zoomment.min.js"></script>
 ```
 
-#### Step 3: Placing the HTML Object
+#### 2. Place it on the page
 
-After inserting the HTML code, you'll see a placeholder for the HTML object on your page. You can drag and position this placeholder wherever you want the comments section to appear. It's commonly placed at the bottom of content to encourage post-engagement comments.
+Muse adds the embed as a box you can move around. Drag it below your content and make it as wide as your text column. Give it some height too. The comment list grows as people post, so leave space below it or put it at the very end of the page.
 
-#### Step 4: Customizing the Comments Widget
+#### 3. Export and upload
 
-The widget can be customized to match your site's design and user preferences by modifying the `data-` attributes within the div tag. For example, you can switch the `data-theme` from "light" to "dark" or adjust the `data-language` to suit your audience's primary language.
+Choose **File → Export as HTML** and upload the files to your host as you normally would. The widget only loads on a live page, not inside the Muse editor.
 
-#### Step 5: Publishing Your Site
+#### 4. Test it
 
-Once you're satisfied with the placement and appearance of your comments section, publish your site. You can do this by exporting the site to HTML and uploading it to your hosting provider or using Adobe's Business Catalyst service if still available.
+Open the published page and post a test comment.
 
-#### Step 6: Testing the Comments Section
+#### After it's live
 
-After publishing, visit your site and navigate to the page with the comments section. Test the functionality by posting a comment to ensure everything works as expected.
-
-#### Conclusion
-
-Even though Adobe Muse is no longer in active development, your Muse-designed website can still offer dynamic features like a comments section. By following this guide, you can enhance user interaction on your site, making it a more engaging and community-focused space.
+Comments work as soon as the page is published. To moderate them and get an email for each new comment, connect the site: click **Sign in** in the widget, enter the code we email you, then choose **Connect this site** and follow the steps. There's more on that, and on every `data-` option, in the [configuration guide](/blog/guide-zoomment-widget-configuration).

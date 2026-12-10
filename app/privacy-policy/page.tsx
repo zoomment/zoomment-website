@@ -37,8 +37,8 @@ const PrivacyPolicy = () => {
               Zoomment is an open-source commenting platform that allows website
               owners to embed a commenting widget on their websites. Visitors
               can leave comments, reply to existing comments, and react with
-              emojis. Website owners can manage comments through an admin
-              dashboard.
+              emojis. Website owners manage comments from an owner panel inside
+              the widget.
             </Paragraph>
           </div>
 
@@ -48,21 +48,23 @@ const PrivacyPolicy = () => {
             </Title>
 
             <Title level={3}>
-              Data collected from website administrators (account holders)
+              Data collected from website owners and signed-in users
             </Title>
             <ul>
               <li>
-                <strong>Email address</strong> — used for authentication (magic
-                link login), account management, and notifications when new
-                comments are posted on your website.
+                <strong>Email address</strong> — used to sign in with a one-time
+                code sent by email, to confirm sensitive actions such as
+                disconnecting a site or deleting an account, and to notify
+                website owners when new comments are posted.
               </li>
               <li>
-                <strong>Name</strong> — used for display purposes in the
-                dashboard and comment responses.
+                <strong>Name</strong> — shown next to your comments.
               </li>
               <li>
-                <strong>Website domain</strong> — used to associate your
-                commenting widget with your website.
+                <strong>Website domain and verification page</strong> — used to
+                connect a website to your account. To confirm ownership, we
+                fetch the page you give us and check it for the Zoomment meta
+                tag.
               </li>
               <li>
                 <strong>Gravatar hash</strong> — derived from your email address
@@ -77,6 +79,14 @@ const PrivacyPolicy = () => {
               <li>
                 <strong>Author name</strong> — provided voluntarily when posting
                 a comment, displayed publicly alongside the comment.
+              </li>
+              <li>
+                <strong>Email address</strong> — required to post a comment. It
+                is never shown publicly. We use it to generate the Gravatar
+                hash, to send a one-time email asking you to verify your
+                comments, and to let you sign in and delete your own comments.
+                The owner of the website you commented on can see it in their
+                owner panel.
               </li>
               <li>
                 <strong>Comment text</strong> — the content of the comment,
@@ -95,9 +105,15 @@ const PrivacyPolicy = () => {
             <Title level={3}>Automatically collected data</Title>
             <ul>
               <li>
-                <strong>Page view data</strong> — we track page views on
-                websites using the Zoomment widget to provide analytics to
-                website owners.
+                <strong>Page view data</strong> — we count page views on
+                websites using the Zoomment widget to show view counts to
+                visitors and website owners.
+              </li>
+              <li>
+                <strong>Browser fingerprint</strong> — a number computed from
+                your browser&apos;s characteristics, used only to count each
+                browser once per page and to limit votes and reactions to one
+                per browser. We do not use it to follow you across websites.
               </li>
               <li>
                 <strong>IP address</strong> — collected automatically for
@@ -120,16 +136,16 @@ const PrivacyPolicy = () => {
                 comments, replies, and emoji reactions on websites.
               </li>
               <li>
-                <strong>Authentication</strong> — sending magic link emails to
-                verify website administrator accounts.
+                <strong>Authentication</strong> — sending one-time sign-in and
+                confirmation codes, and comment verification emails.
               </li>
               <li>
                 <strong>Notifications</strong> — sending email notifications to
                 website owners when new comments are posted.
               </li>
               <li>
-                <strong>Admin dashboard</strong> — enabling website owners to
-                moderate, approve, and respond to comments.
+                <strong>Moderation</strong> — letting website owners see, search
+                and delete comments on their own sites.
               </li>
               <li>
                 <strong>Analytics</strong> — providing page view statistics to
@@ -169,9 +185,9 @@ const PrivacyPolicy = () => {
                 .
               </li>
               <li>
-                <strong>Email service providers</strong> — to send
-                authentication and notification emails to website
-                administrators.
+                <strong>Email service providers</strong> — to send sign-in
+                codes, comment verification emails and new-comment
+                notifications.
               </li>
             </ul>
           </div>
@@ -181,10 +197,12 @@ const PrivacyPolicy = () => {
               Cookies
             </Title>
             <Paragraph>
-              Zoomment uses cookies strictly for authentication and session
-              management purposes. We do not use cookies for advertising or
-              tracking. Cookies are set when website administrators log in to
-              the Zoomment dashboard.
+              Zoomment uses cookies and browser storage only to keep you signed
+              in and to remember the name and email you entered, so you
+              don&apos;t have to type them again. When you sign in through the
+              widget, it saves a sign-in cookie on that website&apos;s domain.
+              We do not use cookies for advertising or tracking, and apart from
+              the widget, the zoomment.com website does not set any cookies.
             </Paragraph>
           </div>
 
@@ -209,13 +227,14 @@ const PrivacyPolicy = () => {
             <ul>
               <li>
                 <strong>Account data</strong> — retained for as long as you
-                maintain an active Zoomment account. You may request deletion of
-                your account at any time.
+                maintain an active Zoomment account. You can delete your account
+                at any time from the owner panel in the widget.
               </li>
               <li>
                 <strong>Comments</strong> — retained for as long as the website
-                owner keeps them. Website owners can delete comments through the
-                admin dashboard.
+                owner keeps them. Website owners can delete any comment on their
+                site, and you can delete your own comments from the same
+                browser you posted them from, or after signing in.
               </li>
               <li>
                 <strong>System logs</strong> — retained for a limited period
@@ -306,7 +325,7 @@ const PrivacyPolicy = () => {
 
           <div>
             <Paragraph>
-              <strong>Last updated:</strong> March 12, 2026
+              <strong>Last updated:</strong> December 10, 2026
             </Paragraph>
           </div>
         </div>

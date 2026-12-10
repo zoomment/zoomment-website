@@ -1,25 +1,21 @@
 ---
-title: 'Step-by-Step Guide to Adding a Comments Section to Your Hugo Site'
-excerpt: 'In the world of static site generators, Hugo is renowned for its speed and flexibility. However, incorporating dynamic features such as a comments section requires a bit of external help. This article will guide you through adding a customizable comments widget to your Hugo site, enhancing interactivity and engagement for your visitors.'
+title: 'How to Add Comments to a Hugo Site'
+excerpt: 'Hugo is fast because it only outputs static files, which also means no built-in comments. This guide adds Zoomment to your single-post template.'
 coverImage: ''
 date: '2024-03-10T02:11:00.322Z'
 ogImage:
   url: ''
 ---
 
-In the world of static site generators, Hugo is renowned for its speed and flexibility. However, incorporating dynamic features such as a comments section requires a bit of external help. This article will guide you through adding a customizable comments widget to your Hugo site, enhancing interactivity and engagement for your visitors.
+Hugo only outputs static files, so comments need to live somewhere else. With Zoomment you add one snippet to a template and Hugo doesn't need to know anything about it.
 
-#### Step 1: Selecting the Right Place for Comments
+#### 1. Find your single-page template
 
-First, decide where on your Hugo site you'd like the comments section to appear. A common choice is at the end of blog posts to facilitate discussion about the content.
+Post pages are usually rendered by `layouts/_default/single.html`, or by `layouts/posts/single.html` if your theme has a template just for posts. If the file only exists under `themes/<your-theme>/layouts/`, copy it to the same path in your project's own `layouts` folder. Hugo uses your copy first, and theme updates won't overwrite it.
 
-#### Step 2: Modifying Your Hugo Template
+#### 2. Paste the snippet
 
-To add the comments section, you need to edit the template file for your blog posts. This file is typically located in your Hugo site's layouts directory, under layouts/posts/single.html or a similar path, depending on your theme.
-
-#### Step 3: Inserting the Comment Widget Code
-
-Open the template file for editing and locate the position where you want the comments section to be displayed. Paste the comment widget code snippet into the HTML of the template file at this location.
+Add it below `{{ .Content }}`, inside the main block:
 
 ```html
 <div
@@ -28,21 +24,17 @@ Open the template file for editing and locate the position where you want the co
   data-language="en"
   data-gravatar="monsterid"
   data-emotions="❤️,😀,🪄,🥸,💡,🤔,💩,😢"
+  data-visitors="true"
 ></div>
 <script src="https://cdn.zoomment.com/zoomment.min.js"></script>
 ```
 
-#### Step 4: Customize the Widget (Optional)
+Every page gets its own comment thread, based on its URL.
 
-You can customize the widget's appearance and functionality by modifying the `data-` attributes in the div tag. For example, changing the `data-theme` attribute to "dark" could better suit your site's design, or adjusting the `data-language` might be necessary for your audience.
+#### 3. Check it locally
 
-#### Step 5: Testing the Integration
+Run `hugo server`, open a post at `http://localhost:1313`, and post a test comment.
 
-After saving your changes, test the widget to ensure it's functioning correctly:
+#### After it's live
 
-1. Rebuild your Hugo site by running hugo in your terminal.
-2. Serve your site locally using hugo server and navigate to a blog post to check the comments section.
-
-#### Conclusion
-
-Integrating a comments section into your Hugo site can significantly enhance visitor engagement by encouraging discussions and feedback. By following the steps outlined in this guide, you can seamlessly add a customizable comments widget to your site, fostering a community around your content.
+Comments work as soon as the page is published. To moderate them and get an email for each new comment, connect the site: click **Sign in** in the widget, enter the code we email you, then choose **Connect this site** and follow the steps. There's more on that, and on every `data-` option, in the [configuration guide](/blog/guide-zoomment-widget-configuration).

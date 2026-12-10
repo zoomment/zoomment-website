@@ -2,62 +2,61 @@ import Link from "next/link";
 import styles from "./benefits.module.css";
 
 export const metadata = {
-  title:
-    "Zoomment Advantages: Discover the Benefits of Our Commenting Platform",
+  title: "What Zoomment does | Zoomment",
   description:
-    "Unlock the full potential of your website with Zoomment. Experience advanced features like customizable dashboards, real-time notifications, RSS feeds, and more. Elevate user interaction effortlessly.",
+    "Comments, replies, emoji reactions, page views, email alerts and an RSS feed, from one free, open-source snippet. Moderate right inside the widget.",
 };
 
 const BENEFITS: { title: string; body: string; span: number; tint?: string }[] = [
   {
-    title: "🙌 Open Source",
+    title: "🙌 Open source",
     span: 4,
     tint: "panel--yellow",
-    body: "Zoomment embraces the power of open source, inviting developers and tech enthusiasts to contribute to our platform. Being open source means anyone can inspect, modify, and enhance our code, leading to a more secure, efficient, and innovative commenting system. By supporting Zoomment, you're joining a movement that values transparency, collaboration, and the continuous pursuit of excellence.",
+    body: "All of Zoomment is on GitHub: the widget, the server and this website. You can read how your readers' data is handled, send a fix, or run your own copy with Node.js and MongoDB if you'd rather keep everything on your own server.",
   },
   {
-    title: "💻 Dashboard for Website Admins",
+    title: "🛠️ Moderate in place",
     span: 2,
-    body: "Manage your comments with ease using Zoomment's comprehensive dashboard. Tailored for website administrators, this tool allows you to monitor, approve, and respond to comments efficiently, ensuring your community thrives in a moderated environment.",
+    body: "Sign in on your own site and connect it once. From then on, a Dashboard button in the widget lists your pages and comments. Search them and delete anything that shouldn't be there.",
   },
   {
-    title: "🔔 Notifications",
+    title: "🔔 Email alerts",
     span: 2,
     tint: "panel--cyan",
-    body: "Stay updated with email notifications whenever a new comment is posted. This feature ensures you never miss out on user engagement, allowing you to respond promptly and keep the conversation flowing.",
+    body: "Once your site is connected, you get an email whenever someone comments. Comments you write yourself don't trigger one.",
   },
   {
-    title: "📠 RSS Feed for Comments",
+    title: "📠 RSS for comments",
     span: 2,
-    body: "Zoomment allows you to generate an RSS feed for your comments, making it easy for you and your audience to stay informed about the latest discussions on your site. This feature enhances content accessibility and keeps your community engaged.",
+    body: "Every connected site gets an RSS feed of its latest comments. Follow it in your feed reader instead of checking each post.",
   },
   {
-    title: "⚙️ Customizable",
+    title: "⚙️ Fits your site",
     span: 2,
     tint: "panel--magenta",
-    body: "With Zoomment, you can customize the appearance and functionality of your comments section to match your website's design and cater to your audience's preferences. Choose from various themes, set your preferred language, and more, to create a seamless user experience.",
+    body: "Pick a light, dark or black theme and one of seven languages: English, Armenian, Western Armenian, Russian, Chinese, Spanish or Arabic. Arabic switches the widget to right-to-left.",
   },
   {
     title: "👍 Reactions",
     span: 3,
-    body: "Enhance the interactivity of your comments section with emoji reactions. Zoomment lets you customize the set of emoticons, providing a fun and expressive way for users to engage with your content and each other.",
+    body: "Readers can react to the whole page with one click. You choose the emoji, any set you like, or leave the list empty to turn reactions off. Comments also get upvotes and downvotes.",
   },
   {
-    title: "🕹️ No Technical Knowledge Required",
+    title: "📋 One snippet",
     span: 3,
     tint: "panel--yellow",
-    body: "Installing and using Zoomment is a breeze. Our platform is designed to be user-friendly, requiring no technical knowledge. With a simple setup process, you can have Zoomment running on your site in no time, transforming your website's engagement capabilities without the hassle.",
+    body: "Installing Zoomment means pasting a div and a script tag into your template. If your site lets you add HTML, it can have comments. No build step, no plugin, no backend to run.",
   },
   {
-    title: "👁️ Page View Tracking",
+    title: "👁️ Page views",
     span: 2,
     tint: "panel--cyan",
-    body: "Zoomment allows you to track page views for your comments section, giving you insights into how many people are engaging with your content. This feature helps you understand your audience and improve your content.",
+    body: "Add data-visitors=\"true\" and the widget shows how many people have read the page. Each browser counts once.",
   },
   {
-    title: "💬 Replies",
+    title: "💬 No account needed",
     span: 4,
-    body: "Zoomment allows you to reply to comments, giving you a way to engage with your audience and respond to their comments. This feature helps you build a community and improve your content.",
+    body: "Readers comment with just a name and an email. The email isn't shown to anyone else. They can reply to each other, and if they want, sign in with a 6-digit code from their inbox to get a Verified badge. No password, no GitHub, no social login.",
   },
 ];
 
@@ -67,9 +66,8 @@ export default function Benefits() {
       <header className="page-head">
         <h1 className="display display--xl">Benefits</h1>
         <p>
-          Discover Zoomment&apos;s key benefits: Easy-to-manage comments,
-          customizable features, and enhanced engagement with no technical
-          hassle.
+          Everything below comes with the same free snippet. There&apos;s
+          no paid plan with extra features.
         </p>
       </header>
 
@@ -88,12 +86,8 @@ export default function Benefits() {
 
       <div className={`panel panel--ink ${styles.close}`}>
         <p className={styles.closeText}>
-          Zoomment is not just a commenting platform; it&apos;s a comprehensive
-          solution designed to elevate engagement and streamline management on
-          your website. With its array of customizable features and
-          user-friendly design, Zoomment is the perfect tool for website
-          administrators looking to boost interaction and foster a vibrant
-          online community. Explore what Zoomment can do for your site today.
+          Want to see it before you install it? The homepage runs the real
+          widget. Leave a comment there and look around.
         </p>
         <Link href="/" className="btn-pop">
           Get the snippet

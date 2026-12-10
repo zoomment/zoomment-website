@@ -1,22 +1,20 @@
 ---
-title: 'Implementing a Comments Section in React.js Projects'
-excerpt: 'Integrating a comments section into your React application is a fantastic way to foster community and encourage user interaction. React`s component-based architecture makes it relatively straightforward to add dynamic features like a comments widget. This article will guide you through adding a customizable comments section to your React project, enhancing the user experience and engagement on your site.'
+title: 'How to Add Comments to a React App'
+excerpt: 'A small React component that loads the Zoomment widget when it mounts and cleans up when it unmounts. Copy it, drop it into a post page, done.'
 coverImage: ''
 date: '2024-03-12T08:00:00.322Z'
 ogImage:
   url: ''
 ---
 
-Integrating a comments section into your React application is a fantastic way to foster community and encourage user interaction. React's component-based architecture makes it relatively straightforward to add dynamic features like a comments widget. This article will guide you through adding a customizable comments section to your React project, enhancing the user experience and engagement on your site.
+The Zoomment widget is a plain script that looks for `<div id="zoomment">` on the page. In React, the cleanest way to use it is a small component that renders the div and adds the script when it mounts.
 
-#### Step 1: Creating the Comments Component
+#### 1. Create the component
 
-Start by creating a new React component for the comments section. This component will encapsulate the functionality and structure of your comments widget.
+```jsx
+import { useEffect } from 'react';
 
-```js
-import React, { useEffect } from 'react';
-
-const CommentsWidget = () => {
+export default function Comments() {
   useEffect(() => {
     const script = document.createElement('script');
     script.src = 'https://cdn.zoomment.com/zoomment.min.js';
@@ -24,7 +22,7 @@ const CommentsWidget = () => {
     document.body.appendChild(script);
 
     return () => {
-      document.body.removeChild(script);
+      script.remove();
     };
   }, []);
 
@@ -35,25 +33,36 @@ const CommentsWidget = () => {
       data-language="en"
       data-gravatar="monsterid"
       data-emotions="❤️,😀,🪄,🥸,💡,🤔,💩,😢"
-    ></div>
+      data-visitors="true"
+    />
   );
-};
+}
 ```
 
-To ensure the comments widget script is loaded dynamically when your component mounts, use the `useEffect` hook. This approach prevents the script from being loaded unnecessarily on pages without the comments section.
+The script only loads on pages that render `<Comments />`, so the rest of your app stays as light as it was.
 
-#### Step 2: Incorporating the Comments Component
+#### 2. Use it on your post page
 
-With your `CommentsWidget` component created, you can now incorporate it into your React application. Simply import and use it within your post or page component where you wish the comments section to appear.
+```jsx
+import Comments from './Comments';
 
-#### Step 3: Customizing the Widget
+export default function Post({ post }) {
+  return (
+    <article>
+      <h1>{post.title}</h1>
+      <div dangerouslySetInnerHTML={{ __html: post.html }} />
+      <Comments />
+    </article>
+  );
+}
+```
 
-Customize the appearance and functionality of your comments widget by modifying the `data-` attributes within the CommentsWidget component. You can adjust the theme, language, and available emotions to better suit your project's needs and audience.
+Only render one `<Comments />` per page, since the widget looks for a single element with `id="zoomment"`. Threads are tied to the page URL, so each route gets its own comments.
 
-#### Step 4: Testing and Deployment
+#### 3. Using Next.js?
 
-After integrating the comments widget into your React application, test it thoroughly in various browsers and devices to ensure compatibility and responsiveness. Once you're satisfied, deploy your updated application.
+The component uses `useEffect`, so in the App Router add `'use client'` at the top of the file.
 
-#### Conclusion
+#### After it's live
 
-Adding a comments section to your React application can significantly enhance user engagement and provide valuable feedback. By following the steps outlined in this guide, you can integrate a dynamic comments widget into your React project, creating a more interactive and community-driven experience for your users.
+Comments work as soon as the page is deployed. To moderate them and get an email for each new comment, connect the site: click **Sign in** in the widget, enter the code we email you, then choose **Connect this site** and follow the steps. There's more on that, and on every `data-` option, in the [configuration guide](/blog/guide-zoomment-widget-configuration).

@@ -6,9 +6,9 @@ import styles from './blog.module.css';
 
 export const metadata: Metadata = {
   title:
-    'Zoomment Blog: Insights on Enhancing Web Engagement & Community Building',
+    'Blog | Zoomment',
   description:
-    "Discover Zoomment, the ultimate commenting solution designed to boost engagement and foster community on your website. Explore features, integration tips, and success stories on our blog. Transform your site's interaction today.",
+    'Guides for adding Zoomment comments to Jekyll, Hugo, React and Adobe Muse sites, plus every widget option explained.',
 };
 
 export default async function Blog() {
@@ -19,8 +19,8 @@ export default async function Blog() {
       <header className="page-head">
         <h1 className="display display--xl">Blog</h1>
         <p>
-          Explore the Zoomment blog for tips and stories on boosting website
-          engagement with interactive comments.
+          Setup guides for popular site builders, and a reference for every
+          widget option.
         </p>
       </header>
       <ol className={styles.list}>

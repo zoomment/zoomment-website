@@ -3,9 +3,9 @@ import { DonationCard } from '@/components/DonationCard';
 import styles from './donate.module.css';
 
 export const metadata: Metadata = {
-  title: 'Support Zoomment: Donate to Drive Engagement & Innovation',
+  title: 'Donate | Zoomment',
   description:
-    'Join us in shaping the future of web interaction by supporting Zoomment. Your donations directly fund our development and ensure ongoing innovation. Every bit of support counts. Thank you for believing in our mission!',
+    'Zoomment has no ads and no paid plans. Donations through GitHub Sponsors and Open Collective pay for its servers and development.',
 };
 
 const Donate = () => {
@@ -16,8 +16,9 @@ const Donate = () => {
           Donate <mark>today</mark>
         </h1>
         <p>
-          Every contribution fuels our platform&apos;s evolution and upkeep.
-          Consistent support enables us to strategize for the future.
+          Zoomment has no ads and no paid plans, so donations are what pay for
+          the servers, the email sending and the time spent on new features.
+          If it&apos;s useful on your site, chipping in keeps it running.
         </p>
       </header>
 
@@ -28,9 +29,8 @@ const Donate = () => {
           url="https://github.com/sponsors/zoomment"
           tint="panel--yellow"
         >
-          Become a Sponsor on GitHub! Your sponsorship directly contributes to
-          the development and improvement of Zoomment. Help us continue
-          building this open-source platform for vibrant web interactions.
+          Sponsor monthly or once from your GitHub account. It&apos;s the
+          easiest option if you already have one.
         </DonationCard>
         <DonationCard
           name="Open Collective"
@@ -38,10 +38,8 @@ const Donate = () => {
           url="https://opencollective.com/zoomment"
           tint="panel--cyan"
         >
-          Your contributions on Open Collective directly fuel Zoomment&apos;s
-          development, helping us enhance features, bolster security, and
-          support our open-source community. Every donation, big or small,
-          empowers us to keep Zoomment free, innovative, and user-centric.
+          Pay by card without a GitHub account. Every donation and every
+          expense is listed publicly, so you can see where the money goes.
         </DonationCard>
       </div>
     </div>
