@@ -64,6 +64,7 @@ export const Widget = ({
         data-gravatar="monsterid"
         data-emotions="❤️,😀,🪄,🥸,💡,🤔,💩,😢"
         data-visitors="true"
+        data-ignore-language="true"
       >
         <div className={styles.loading} aria-label={loadingLabel}>
           <div className={styles.reactions}>

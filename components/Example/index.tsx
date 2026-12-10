@@ -10,6 +10,7 @@ const ATTRS: [string, (lng: string, theme: string) => string][] = [
   ['data-gravatar', () => 'monsterid'],
   ['data-emotions', () => '❤️,😀,🪄,🥸,💡,🤔,💩,😢'],
   ['data-visitors', () => 'true'],
+  ['data-ignore-language', ()=> 'true']
 ];
 
 const SCRIPT = 'https://cdn.zoomment.com/zoomment.min.js';
