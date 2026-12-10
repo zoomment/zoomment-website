@@ -23,7 +23,7 @@ Zoomment adds comments to any website through one `<div>` and one `<script>` tag
 
 ## Operating Context
 
-- **Install:** copy the embed snippet from the homepage, then configure it with `data-*` attributes: `data-theme` (light/dark), `data-language`, `data-gravatar` (avatar style), `data-emotions` (comma-separated reaction emoji) and `data-visitors` (show view counts). The full reference is the configuration guide at `/blog/guide-zoomment-widget-configuration`.
+- **Install:** copy the embed snippet from the homepage, then configure it with `data-*` attributes: `data-theme` (light/dark), `data-language`, `data-gravatar` (avatar style), `data-emotions` (comma-separated reaction emoji), `data-visitors` (show view counts) and `data-ignore-language` (share one thread across `/en/…`, `/fr/…` versions of a page). The full reference is the configuration guide at `/blog/guide-zoomment-widget-configuration`.
 - **Sign-in:** email magic link (`/auth`); there are no passwords.
 - **Dashboard (`/dashboard`):** a list of sites; for each site, a Comments tab and a Pages tab; per-site actions for getting the RSS feed and deleting the site; adding a site (`/dashboard/add`); account settings; and an admin view with a users list for privileged roles.
 - **Content:** integration guides for specific platforms and opinion articles live in `_posts/` and are served at `/blog`. Comment RSS feeds are served by the API at `/api/rss/<domain>`.

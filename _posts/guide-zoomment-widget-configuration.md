@@ -1,13 +1,13 @@
 ---
 title: "Zoomment Widget Options: Every data- Attribute Explained"
-excerpt: "The widget has five settings, all set with data- attributes on the div: theme, language, avatar style, emoji reactions and page views. Here is what each one does, plus how to connect your site to moderate comments."
+excerpt: "The widget has six settings, all set with data- attributes on the div: theme, language, avatar style, emoji reactions, page views and sharing one thread across language versions of a page. Here is what each one does, plus how to connect your site to moderate comments."
 coverImage: ""
 date: "2024-03-15T05:35:07.322Z"
 ogImage:
   url: ""
 ---
 
-Everything about the widget is set with `data-` attributes on the `<div id="zoomment">`. There are five of them, and all are optional:
+Everything about the widget is set with `data-` attributes on the `<div id="zoomment">`. There are six of them, and all are optional. The example below shows five; `data-ignore-language` is only for sites that put the language in the path, and is described below.
 
 ```html
 <div
@@ -64,6 +64,17 @@ Leave the attribute out, or set it to an empty string, to hide the reactions bar
 #### data-visitors
 
 Set it to `"true"` to show how many people have viewed the page above the comments. Each browser counts once per page. Any other value, or no attribute, hides the count.
+
+#### data-ignore-language
+
+Each page gets its own comments, reactions and view count, based on its address. If your site puts the language in the path, such as `/en/post` and `/fr/post`, every language version is counted as a separate page. Set this attribute to make all language versions of a page share one set:
+
+- `"true"` ignores a two-letter language code at the start of the path, with an optional region or script such as `pt-BR`, `en_US`, `es-419` or `zh-Hant`. Only real language codes count, so sections like `/ai/` or `/go/` are kept. But some section names are also language codes, such as `/my/` (Burmese) or `/it/` (Italian), and those are ignored.
+- A comma-separated list, such as `"en,fr,hyw"`, ignores only those exact codes. Codes with a region have to be listed in full, for example `"en-us,pt-br"`, because `"en"` doesn't match `/en-US/`. Use a list if a section of your site has the same name as a language code, or if you use three-letter codes.
+
+A language's home page, such as `/en`, shares its comments, reactions and views with your site's root page `/`.
+
+Comments, reactions and view counts recorded before you turned this on stay on the old address, such as `/en/post`. They no longer appear on the page.
 
 #### Moderating comments
 

@@ -64,6 +64,7 @@ All attributes are optional:
 - \`data-gravatar\`: the Gravatar style for commenters without one, such as \`monsterid\` (default), \`identicon\`, \`retro\`, \`robohash\`, \`mp\` or \`blank\`.
 - \`data-emotions\`: comma-separated emoji for page reactions. Leave it out or empty to hide reactions.
 - \`data-visitors\`: \`"true"\` shows the page view count.
+- \`data-ignore-language\`: \`"true"\` (or a list such as \`"en,fr"\`) ignores a language code at the start of the path, so \`/en/post\` and \`/fr/post\` share one set of comments, reactions and views.
 `;
 
 const links = (posts: Post[]) => {
