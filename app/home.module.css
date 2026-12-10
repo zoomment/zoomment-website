@@ -15,10 +15,12 @@
 .promise {
   position: absolute;
   right: 0;
-  bottom: 6px;
-  width: min(380px, 34%);
+  bottom: 0;
+  /* Wide enough for two lines plus the link, so the block stays beside
+     "TALK BACK" and clear of the first headline line. */
+  width: min(460px, 39%);
   font-size: 19px;
-  line-height: 1.5;
+  line-height: 1.45;
 }
 
 /* ---------- strip ---------- */
@@ -239,7 +241,7 @@
 
 .jump {
   display: inline-block;
-  margin-top: 10px;
+  margin-top: 8px;
   font-weight: 700;
 }
 
