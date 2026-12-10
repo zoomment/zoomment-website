@@ -9,12 +9,14 @@ export const DonationCard = ({
   logo,
   url,
   tint = '',
+  buttonLabel = `Donate on ${name}`,
 }: {
   name: string;
   children: ReactNode;
   logo: string;
   url: string;
   tint?: string;
+  buttonLabel?: string;
 }) => {
   return (
     <article className={`panel panel--plain ${tint} ${tint ? 'panel--corner' : ''} ${styles.card}`}>
@@ -24,7 +26,7 @@ export const DonationCard = ({
       <h2 className="display display--lg">{name}</h2>
       <p className={styles.body}>{children}</p>
       <Link href={url} target="_blank" rel="noopener" className="btn-pop">
-        Donate on {name}
+        {buttonLabel}
       </Link>
     </article>
   );

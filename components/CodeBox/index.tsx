@@ -8,6 +8,14 @@ type Props = {
   copyText?: string;
   copyLabel?: string;
   corner?: ReactNode;
+  labels?: { copied: string; pressToCopy: string; copiedStatus: string; sfx: string };
+};
+
+const DEFAULT_LABELS = {
+  copied: 'Copied!',
+  pressToCopy: 'Press ⌘C / Ctrl+C',
+  copiedStatus: 'Snippet copied to clipboard',
+  sfx: 'Klak!',
 };
 
 export default function CodeBox({
@@ -15,6 +23,7 @@ export default function CodeBox({
   copyText,
   copyLabel = 'Copy',
   corner,
+  labels = DEFAULT_LABELS,
 }: Props) {
   const preRef = useRef<HTMLPreElement>(null);
   const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle');
@@ -50,17 +59,17 @@ export default function CodeBox({
         <div className={styles.actions}>
           <button type="button" className="btn-pop" onClick={onCopy}>
             {state === 'copied'
-              ? 'Copied!'
+              ? labels.copied
               : state === 'failed'
-              ? 'Press ⌘C / Ctrl+C'
+              ? labels.pressToCopy
               : copyLabel}
           </button>
           <span className={styles.status} role="status" aria-live="polite">
-            {state === 'copied' ? 'Snippet copied to clipboard' : ''}
+            {state === 'copied' ? labels.copiedStatus : ''}
           </span>
           {burst > 0 && state === 'copied' && (
             <span key={burst} className={`sfx ${styles.sfx}`} aria-hidden="true">
-              Klak!
+              {labels.sfx}
             </span>
           )}
         </div>

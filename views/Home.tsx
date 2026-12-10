@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Example from "@/components/Example";
 import { Widget } from "@/components/Widget";
+import { getDictionary, localePath, type Locale } from "@/i18n";
 import styles from "./home.module.css";
 
 const GUIDES = [
@@ -10,35 +11,28 @@ const GUIDES = [
   { slug: "step-by-step-integrate-comments-adobe-muse", name: "Adobe Muse" },
 ];
 
-const EXTRAS = [
-  { word: "❤️ 😀 💡", label: "Emoji reactions, you pick the set" },
-  { word: "Replies", label: "Readers can answer each other" },
-  { word: "Ding!", label: "An email when someone comments" },
-  { word: "RSS", label: "A feed of every new comment" },
-  { word: "Views", label: "Page view counts" },
-  { word: "Moderate", label: "Search and delete, right in the widget" },
-];
+export default function Home({ locale }: { locale: Locale }) {
+  const dict = getDictionary(locale);
+  const t = dict.home;
 
-export default function Home() {
   return (
     <div className={`container ${styles.home}`}>
       <section className={styles.masthead}>
         <h1 className={`display display--xl ${styles.headline}`}>
-          <span className={styles.line}>Let your readers</span>{" "}
-          <mark>talk back</mark>
+          <span className={styles.line}>{t.headline.line}</span>{" "}
+          <mark>{t.headline.mark}</mark>
         </h1>
         <p className={styles.promise}>
-          Free, open-source comments for any website. Paste one snippet, and
-          readers can reply without a GitHub account.{" "}
+          {t.promise}{" "}
           <a href="#try-it" className={styles.jump}>
-            Try the live widget ↓
+            {t.tryIt}
           </a>
         </p>
       </section>
 
-      <section className={`strip ${styles.strip}`} aria-label="How it works">
+      <section className={`strip ${styles.strip}`} aria-label={t.howItWorks}>
         <div className={`panel panel--magenta ${styles.p1}`}>
-          <span className="caption">1. Your post</span>
+          <span className="caption">{t.step1}</span>
           <div className={styles.page} aria-hidden="true">
             <div className={styles.pageBar}>
               <i />
@@ -53,34 +47,33 @@ export default function Home() {
               <b style={{ width: "82%" }} />
               <b />
               <b style={{ width: "64%" }} />
-              <div className={styles.dropZone}>comments go here</div>
+              <div className={styles.dropZone}>{t.commentsGoHere}</div>
             </div>
           </div>
         </div>
 
         <div className={`panel ${styles.p2}`}>
-          <span className="caption">2. Paste this in</span>
-          <Example lng="en" theme="light" />
+          <span className="caption">{t.step2}</span>
+          <Example lng={locale} theme="light" labels={dict.snippet} />
           <p className={styles.hint}>
-            Put it where the comments should appear. That&apos;s the whole
-            install.
+            {t.hint}
           </p>
         </div>
 
         <div className={`panel panel--yellow ${styles.p3}`}>
-          <span className="caption">3. They talk back</span>
+          <span className="caption">{t.step3}</span>
           <div className={styles.balloons}>
             <span className={`balloon pop-in ${styles.b1}`}>
-              Great post! Fixed my build in one go.
+              {t.balloons[0]}
             </span>
             <span className={`balloon balloon--right pop-in ${styles.b2}`}>
               ❤️ 💡 😀
             </span>
             <span className={`balloon pop-in ${styles.b3}`}>
-              Same thing on my Hugo site. Thanks!
+              {t.balloons[1]}
             </span>
           </div>
-          <p className={styles.sample}>Example comments</p>
+          <p className={styles.sample}>{t.sample}</p>
         </div>
       </section>
 
@@ -104,11 +97,10 @@ export default function Home() {
       <section id="try-it" className={styles.live} aria-labelledby="live-title">
         <div className={styles.liveHead}>
           <h2 id="live-title" className="caption caption--inline">
-            4. Your turn. It&apos;s live.
+            {t.liveTitle}
           </h2>
           <p className={styles.liveIntro}>
-            This is Zoomment running on this page. Leave a comment or a
-            reaction and see exactly what your readers will get.
+            {t.liveIntro}
           </p>
         </div>
         <div className={styles.screen}>
@@ -117,38 +109,36 @@ export default function Home() {
             <i />
             <i />
             <span>zoomment.com</span>
-            <b className={styles.onAir}>Live</b>
+            <b className={styles.onAir}>{t.onAir}</b>
           </div>
           <div className={styles.screenBody}>
-            <Widget />
+            <Widget language={locale} loadingLabel={dict.widget.loading} />
           </div>
         </div>
       </section>
 
       <p className={`caption caption--inline ${styles.meanwhile}`}>
-        Meanwhile, behind the panels…
+        {t.meanwhile}
       </p>
 
-      <section className={styles.why} aria-label="Why Zoomment">
+      <section className={styles.why} aria-label={t.whyLabel}>
         <div className={`panel panel--plain panel--yellow panel--corner ${styles.free}`}>
-          <p className="display display--lg">No ads. No paid tiers. Ever.</p>
+          <p className="display display--lg">{t.free.title}</p>
           <p className={styles.copy}>
-            Zoomment is paid for by people who use it, through GitHub Sponsors
-            and Open Collective. Your readers never see a sponsored row.
+            {t.free.body}
           </p>
-          <Link href="/donate" className="btn-pop btn-pop--ghost btn-pop--sm">
-            How it&apos;s funded
+          <Link href={localePath(locale, "/donate")} className="btn-pop btn-pop--ghost btn-pop--sm">
+            {t.free.link}
           </Link>
         </div>
 
         <div className={`panel ${styles.open}`}>
-          <span className="caption">Open source</span>
+          <span className="caption">{t.open.caption}</span>
           <span className={`balloon ${styles.openBalloon}`}>
-            Read the code. Fork it. Host it yourself.
+            {t.open.balloon}
           </span>
           <p className={styles.copy}>
-            Every line is on GitHub, and you can run your own instance if you
-            want full control of your data.
+            {t.open.body}
           </p>
           <Link href="https://github.com/zoomment" target="_blank" rel="noopener">
             github.com/zoomment
@@ -156,21 +146,19 @@ export default function Home() {
         </div>
 
         <div className={`panel panel--cyan panel--corner ${styles.login}`}>
-          <span className="caption">No GitHub login</span>
+          <span className="caption">{t.login.caption}</span>
           <span className={`balloon balloon--right ${styles.loginBalloon}`}>
-            Wait, I can just… comment?
+            {t.login.balloon}
           </span>
           <p className={styles.copy}>
-            Your readers aren&apos;t all developers. They type a name, an
-            email and a comment, and that&apos;s it. Their email stays
-            private.
+            {t.login.body}
           </p>
         </div>
 
         <div className={`panel panel--ink ${styles.extras}`}>
-          <span className="caption">All in the same snippet</span>
+          <span className="caption">{t.extras.caption}</span>
           <ul className={styles.extrasList}>
-            {EXTRAS.map((item) => (
+            {t.extras.items.map((item) => (
               <li key={item.label}>
                 <span className={styles.extrasWord}>{item.word}</span>
                 <span>{item.label}</span>
@@ -180,19 +168,21 @@ export default function Home() {
         </div>
 
         <div className={`panel panel--plain ${styles.guides}`}>
-          <h2 className="display display--md">Works with your stack</h2>
+          <h2 className="display display--md">{t.guides.title}</h2>
           <p className={styles.copy}>
-            Anything that serves HTML can host Zoomment. Step-by-step guides:
+            {t.guides.body}
           </p>
           <ul className={styles.guideList}>
             {GUIDES.map((guide) => (
               <li key={guide.slug}>
-                <Link href={`/blog/${guide.slug}`}>{guide.name}</Link>
+                <Link href={`/blog/${guide.slug}`} hrefLang="en">
+                  {guide.name}
+                </Link>
               </li>
             ))}
             <li>
-              <Link href="/blog/guide-zoomment-widget-configuration">
-                All widget options
+              <Link href="/blog/guide-zoomment-widget-configuration" hrefLang="en">
+                {t.guides.all}
               </Link>
             </li>
           </ul>

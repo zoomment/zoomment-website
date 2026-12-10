@@ -6,19 +6,33 @@
 /* ---------- masthead ---------- */
 
 .masthead {
-  position: relative;
+  /* First headline line on its own row; the marked words and the promise
+     share the next one when they fit side by side. When a language's marked
+     words need the room, the promise wraps below instead of colliding. The
+     h1 lends its two lines to this flex row via display: contents. */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 18px 32px;
   margin-bottom: 44px;
 }
+.headline {
+  display: contents;
+}
 .headline .line {
-  display: block;
+  flex: 0 0 100%;
+}
+.headline mark {
+  flex: 0 1 auto;
+  max-width: 100%;
+  /* Hyphenating one highlighted word reads as a mistake; it gets the full
+     row instead. */
+  hyphens: manual;
 }
 .promise {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  /* Wide enough for two lines plus the link, so the block stays beside
-     "TALK BACK" and clear of the first headline line. */
-  width: min(460px, 39%);
+  flex: 1 1 340px;
+  max-width: 460px;
+  margin-inline-start: auto;
   font-size: 19px;
   line-height: 1.45;
 }
@@ -35,6 +49,9 @@
 }
 .page {
   flex: 1;
+  /* Without this the mock page grows to its longest word and spills out of
+     the panel. */
+  min-width: 0;
   display: flex;
   flex-direction: column;
   background: #fff;
@@ -57,7 +74,7 @@
   border-radius: 50%;
 }
 .pageBar span {
-  margin-left: 8px;
+  margin-inline-start: 8px;
 }
 .pageBody {
   flex: 1;
@@ -86,6 +103,15 @@
   font-family: var(--font-lettering), cursive;
   font-size: 20px;
   color: var(--magenta);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+/* "մեկնաբանությունները" is one 19-letter word; at the default size it is
+   wider than the box in the narrow first panel. */
+:global(html:lang(hy)) .dropZone {
+  font-size: 15px;
+  padding-inline: 6px;
 }
 
 .p2 {
@@ -124,7 +150,7 @@
 }
 .b3 {
   align-self: flex-start;
-  margin-left: 12px;
+  margin-inline-start: 12px;
   animation-delay: 480ms;
 }
 .sample {
@@ -137,7 +163,7 @@
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--ink-soft);
-  text-align: right;
+  text-align: end;
 }
 
 /* ---------- tail line into the live panel ---------- */
@@ -196,10 +222,10 @@
   border-radius: 50%;
 }
 .screenBar span {
-  margin-left: 10px;
+  margin-inline-start: 10px;
 }
 .onAir {
-  margin-left: auto;
+  margin-inline-start: auto;
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -308,7 +334,9 @@
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  /* As many columns as the longest label allows: three in English, fewer
+     where words run long ("Պատասխաններ", "Respuestas"). */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
   gap: 22px 28px;
 }
 .extrasList li {
@@ -321,7 +349,8 @@
 }
 .extrasWord {
   font-family: var(--font-display), sans-serif;
-  font-size: 28px;
+  font-size: clamp(22px, 1.4vw + 12px, 28px);
+  overflow-wrap: break-word;
   line-height: 1;
   text-transform: uppercase;
   color: var(--yellow);
@@ -368,10 +397,9 @@
 
 @media (max-width: 1080px) {
   .promise {
-    position: static;
-    width: auto;
+    flex-basis: 100%;
     max-width: 440px;
-    margin-top: 18px;
+    margin-inline-start: 0;
   }
   .strip {
     grid-template-columns: 1fr 1fr;
@@ -429,8 +457,5 @@
   .open,
   .login {
     grid-column: span 6;
-  }
-  .extrasList {
-    grid-template-columns: 1fr 1fr;
   }
 }

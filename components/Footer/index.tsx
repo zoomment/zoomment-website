@@ -1,43 +1,44 @@
 import Link from "next/link";
+import { localePath, type Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionaries/en";
 import styles from "./Footer.module.css";
 
-const Footer = () => {
+const Footer = ({ locale, labels }: { locale: Locale; labels: Dictionary["footer"] }) => {
   return (
     <footer className={styles.footer}>
       <div className={`container ${styles.grid}`}>
         <div className={`panel panel--plain panel--ink ${styles.end}`}>
-          <p className={`display display--md ${styles.endLine}`}>
-            Every post deserves a reply.
-          </p>
-          <p className={styles.endNote}>
-            Zoomment is free, open source and paid for by donations, not ads.
-          </p>
-          <Link href="/donate" className="btn-pop btn-pop--ghost btn-pop--sm">
-            Chip in
+          <p className={`display display--md ${styles.endLine}`}>{labels.endLine}</p>
+          <p className={styles.endNote}>{labels.endNote}</p>
+          <Link href={localePath(locale, "/donate")} className="btn-pop btn-pop--ghost btn-pop--sm">
+            {labels.chipIn}
           </Link>
           <p className={styles.author}>
-            Made by{" "}
+            {labels.madeBy}{" "}
             <a href="https://tigransimonyan.com" target="_blank" rel="author noopener">
               Tigran Simonyan
             </a>
           </p>
         </div>
-        <nav className={`panel panel--plain ${styles.links}`} aria-label="Footer">
+        <nav className={`panel panel--plain ${styles.links}`} aria-label={labels.label}>
           <div>
-            <h2 className={styles.heading}>Zoomment</h2>
-            <Link href="/benefits">Benefits</Link>
-            <Link href="/donate">Donate</Link>
+            <h2 className={styles.heading}>{labels.zoomment}</h2>
+            <Link href={localePath(locale, "/benefits")}>{labels.benefits}</Link>
+            <Link href={localePath(locale, "/donate")}>{labels.donate}</Link>
             <Link href="https://www.producthunt.com/posts/zoomment" target="_blank" rel="noopener">
-              Product Hunt
+              {labels.productHunt}
             </Link>
-            <Link href="/privacy-policy">Privacy Policy</Link>
+            {/* The privacy policy and the blog are in English only. */}
+            <Link href="/privacy-policy" hrefLang="en">{labels.privacy}</Link>
           </div>
           <div>
-            <h2 className={styles.heading}>Resources</h2>
-            <Link href="/blog">Blog</Link>
-            <Link href="/blog/guide-zoomment-widget-configuration">Widget options</Link>
+            <h2 className={styles.heading}>{labels.resources}</h2>
+            <Link href="/blog" hrefLang="en">{labels.blog}</Link>
+            <Link href="/blog/guide-zoomment-widget-configuration" hrefLang="en">
+              {labels.widgetOptions}
+            </Link>
             <Link href="https://github.com/zoomment" target="_blank" rel="noopener">
-              Source code
+              {labels.sourceCode}
             </Link>
           </div>
         </nav>

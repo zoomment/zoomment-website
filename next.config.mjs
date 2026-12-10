@@ -7,6 +7,9 @@ const nextConfig = {
   output: 'export',
   // No image optimisation server in a static export. All images are SVGs anyway.
   images: { unoptimized: true },
+  // There are two root layouts (English at the root, other languages under
+  // /[lang]), so the 404 page is app/global-not-found.tsx.
+  experimental: { globalNotFound: true },
 };
 
 export default nextConfig;

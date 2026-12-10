@@ -55,6 +55,38 @@ html {
   scrollbar-color: var(--ink) var(--paper);
 }
 
+/* Which font plays which role. Pages in a script the Latin fonts lack (Cyrillic,
+   Armenian, Arabic, Chinese) override these with a class on <html> from
+   app/fonts.ts; a class outranks this selector. */
+html {
+  --font-display: var(--font-brand);
+  --font-lettering: var(--font-lettering-latin);
+  --font-body: var(--font-body-latin);
+}
+
+/* Armenian capitals in a black weight run very wide and read slowly, so
+   Armenian pages keep the poster weight but set words in lowercase. The
+   wordmark stays in caps: it's the logo. */
+html:lang(hy) *:not([class*="wordmark"]) {
+  text-transform: none !important;
+}
+/* Google Sans, which carries Armenian balloon text, sets much larger than
+   Patrick Hand at the same size. */
+html:lang(hy) .balloon {
+  font-size: 17px;
+}
+
+/* Single Armenian words ("ընթերցողները") are the longest of any language
+   here; a smaller floor keeps them on a 360px screen. */
+html:lang(hy) .display--xl {
+  font-size: clamp(32px, 7vw, 88px);
+}
+
+/* Arabic letters join up: any letter-spacing breaks the words apart. */
+html[dir="rtl"] * {
+  letter-spacing: 0 !important;
+}
+
 /* Halftone lives in the page margins only, like the gutter of a printed comic
    page. Everything inside the content column sits on plain paper, so text never
    reads over a dot grid. Narrower than the column: no dots at all. */
@@ -149,10 +181,18 @@ h5.ant-typography,
 
 .page-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 32px;
+  gap: 16px 32px;
   margin-bottom: 36px;
+}
+/* Some languages have long single words ("Առավելություններ"). The intro then
+   drops below the title, and a word wider than the screen may break. */
+.page-head h1 {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 .page-head p {
   max-width: 400px;
@@ -168,6 +208,11 @@ h5.ant-typography,
   line-height: 0.95;
   letter-spacing: -0.005em;
   text-wrap: balance;
+  /* Translations bring long words ("ВОЗМОЖНОСТИ", "RESPONDAN"). Hyphenate
+     where the browser knows the language; break as a last resort rather than
+     push the page wider than the screen. */
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 .display--xl {
   font-size: clamp(44px, 7.2vw, 96px);
@@ -255,9 +300,9 @@ h5.ant-typography,
 .caption {
   position: absolute;
   top: 0;
-  left: 0;
+  inset-inline-start: 0;
   background: var(--yellow);
-  border-right: var(--border);
+  border-inline-end: var(--border);
   border-bottom: var(--border);
   padding: 8px 16px 7px;
   font-family: var(--font-display), sans-serif;
@@ -291,7 +336,12 @@ h5.ant-typography,
   line-height: 1.2;
   text-align: center;
   color: var(--ink);
-  max-width: 320px;
+  max-width: min(320px, 100%);
+  text-wrap: balance;
+  /* The drawn bubble stretches to its box; a word wider than the box would
+     spill past the outline. */
+  overflow-wrap: break-word;
+  hyphens: auto;
   filter: drop-shadow(0 2px 0 rgba(20, 20, 20, 0.08));
 }
 .balloon--right {
@@ -359,6 +409,9 @@ h5.ant-typography,
 /* ---------- code ---------- */
 
 .snippet {
+  /* Code reads left to right, on Arabic pages too. */
+  direction: ltr;
+  text-align: left;
   position: relative;
   margin: 0;
   background: var(--ink);

@@ -1,5 +1,6 @@
 import CodeBox from '@/components/CodeBox';
 import Link from 'next/link';
+import type { Dictionary } from '@/i18n/dictionaries/en';
 import styles from './Example.module.css';
 
 const ATTRS: [string, (lng: string, theme: string) => string][] = [
@@ -16,11 +17,11 @@ const SCRIPT = 'https://cdn.zoomment.com/zoomment.min.js';
 export default function Example({
   lng,
   theme,
-  copyLabel = 'Copy snippet',
+  labels,
 }: {
   lng: string;
   theme: string;
-  copyLabel?: string;
+  labels: Dictionary['snippet'];
 }) {
   const plain =
     `<div\n` +
@@ -30,13 +31,15 @@ export default function Example({
   return (
     <CodeBox
       copyText={plain}
-      copyLabel={copyLabel}
+      copyLabel={labels.copy}
+      labels={labels}
       corner={
         <Link
           href="/blog/guide-zoomment-widget-configuration"
           className={styles.options}
-          aria-label="All widget options"
-          title="All widget options"
+          hrefLang="en"
+          aria-label={labels.options}
+          title={labels.options}
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="3" />

@@ -44,8 +44,11 @@
 
 .links {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  /* Two columns while the labels fit; one when a language's labels run long
+     ("Գաղտնիության քաղաքականություն"). */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
   gap: 24px;
+  overflow-wrap: break-word;
 }
 .links div {
   display: flex;

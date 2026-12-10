@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { openGraphImage } from "./shared-metadata";
-import { body, display, lettering } from "./fonts";
+import { openGraphImage } from "@/app/shared-metadata";
+import { fontClassNames } from "@/app/fonts";
+import { dir, getDictionary, htmlLang, type Locale } from "@/i18n";
 import "normalize.css";
-import "./globals.css";
+import "@/app/globals.css";
+
+// The <html> and <body> of every page. There are two root layouts, app/(en)
+// for English at the root and app/[lang] for the prefixed languages, and both
+// render this.
 
 // Development only: React needs eval() for its debugging tools, hot reload
 // talks over websockets, and the widget may call a local API. Production
@@ -30,38 +35,48 @@ const CSP = [
   "form-action 'self'",
 ].join("; ");
 
-export const metadata: Metadata = {
-  title: "Zoomment: free, open-source comments for any website",
-  description:
-    "Add comments to a static site, blog or web app with one snippet. Readers don't need a GitHub account. No ads, no paid plans, open source.",
-  other: {
-    zoomment: "65e5027029aeb252fcaae656",
-  },
-  openGraph: {
-    ...openGraphImage,
-  },
+export const shellMetadata = (locale: Locale): Metadata => {
+  const dict = getDictionary(locale);
+  return {
+    metadataBase: new URL("https://zoomment.com"),
+    title: dict.meta.title,
+    description: dict.meta.description,
+    other: {
+      zoomment: "65e5027029aeb252fcaae656",
+    },
+    openGraph: {
+      ...openGraphImage,
+    },
+  };
 };
 
-export default function RootLayout({
+export default function SiteShell({
+  locale,
   children,
-}: Readonly<{
+}: {
+  locale: Locale;
   children: React.ReactNode;
-}>) {
+}) {
+  const dict = getDictionary(locale);
+
   return (
     <html
-      lang="en"
+      lang={htmlLang[locale]}
+      dir={dir(locale)}
       data-mode="light"
-      className={`${body.variable} ${display.variable} ${lettering.variable}`}
+      className={fontClassNames(locale)}
     >
+      {/* A root layout, rendered from app/(en) and app/[lang], not a pages/ document. */}
+      {/* eslint-disable-next-line @next/next/no-head-element */}
       <head>
         {/* Static hosts like GitHub Pages can't send headers, so the policy
             ships in the page. frame-ancestors only works as a header (vercel.json). */}
         <meta httpEquiv="Content-Security-Policy" content={CSP} />
       </head>
       <body>
-        <Header />
+        <Header locale={locale} labels={dict.nav} />
         <main style={{ minHeight: "calc(100vh - 68px)" }}>{children}</main>
-        <Footer />
+        <Footer locale={locale} labels={dict.footer} />
       </body>
     </html>
   );

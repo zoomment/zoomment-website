@@ -6,7 +6,13 @@ import styles from "./Widget.module.css";
 
 const SCRIPT_SRC = "https://cdn.zoomment.com/zoomment.min.js";
 
-export const Widget = () => {
+export const Widget = ({
+  language = "en",
+  loadingLabel = "Loading comments",
+}: {
+  language?: string;
+  loadingLabel?: string;
+}) => {
   const ref = useRef<HTMLDivElement>(null);
 
   // Warm up the connection early; the script itself waits until it's needed.
@@ -54,12 +60,12 @@ export const Widget = () => {
       <div
         id="zoomment"
         data-theme="light"
-        data-language="en"
+        data-language={language}
         data-gravatar="monsterid"
         data-emotions="❤️,😀,🪄,🥸,💡,🤔,💩,😢"
         data-visitors="true"
       >
-        <div className={styles.loading} aria-label="Loading comments">
+        <div className={styles.loading} aria-label={loadingLabel}>
           <div className={styles.reactions}>
             {Array.from({ length: 6 }).map((_, i) => (
               <span key={i} />
