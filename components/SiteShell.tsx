@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { openGraphImage } from "@/app/shared-metadata";
+import { openGraphBase } from "@/app/shared-metadata";
 import { fontClassNames } from "@/app/fonts";
-import { dir, getDictionary, htmlLang, type Locale } from "@/i18n";
+import { dir, getDictionary, htmlLang, ogLocale, type Locale } from "@/i18n";
 import "normalize.css";
 import "@/app/globals.css";
 
@@ -45,7 +45,8 @@ export const shellMetadata = (locale: Locale): Metadata => {
       zoomment: "65e5027029aeb252fcaae656",
     },
     openGraph: {
-      ...openGraphImage,
+      ...openGraphBase,
+      locale: ogLocale[locale],
     },
   };
 };

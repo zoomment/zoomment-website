@@ -1,5 +1,6 @@
 import { getAllPosts, getPublishedPostBySlug } from "@/utils/blogApi";
 import { Metadata } from "next";
+import { openGraphBase } from "@/app/shared-metadata";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import markdownToHtml from "@/utils/markdownToHtml";
@@ -25,10 +26,20 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   }
 
   const title = `${post.title} | Zoomment Blog`;
+  const url = `/blog/${post.slug}`;
 
   return {
     title,
     description: post.excerpt,
+    alternates: { canonical: url },
+    openGraph: {
+      ...openGraphBase,
+      type: "article",
+      title,
+      description: post.excerpt,
+      url,
+      publishedTime: new Date(post.date).toISOString(),
+    },
   };
 }
 

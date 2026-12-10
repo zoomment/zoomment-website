@@ -1,14 +1,19 @@
 import { getAllPosts } from '@/utils/blogApi';
 import { Metadata } from 'next';
+import { openGraphBase } from '@/app/shared-metadata';
 import Link from 'next/link';
 import dayjs from 'dayjs';
 import styles from './blog.module.css';
 
+const title = 'Blog | Zoomment';
+const description =
+  'Guides for adding Zoomment comments to Jekyll, Hugo, React and Adobe Muse sites, plus every widget option explained.';
+
 export const metadata: Metadata = {
-  title:
-    'Blog | Zoomment',
-  description:
-    'Guides for adding Zoomment comments to Jekyll, Hugo, React and Adobe Muse sites, plus every widget option explained.',
+  title,
+  description,
+  alternates: { canonical: '/blog' },
+  openGraph: { ...openGraphBase, title, description, url: '/blog' },
 };
 
 export default async function Blog() {

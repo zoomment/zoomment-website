@@ -46,6 +46,7 @@
 
 .p1 {
   display: flex;
+  container-type: inline-size;
 }
 .page {
   flex: 1;
@@ -107,10 +108,10 @@
   overflow-wrap: break-word;
   hyphens: auto;
 }
-/* "մեկնաբանությունները" is one 19-letter word; at the default size it is
-   wider than the box in the narrow first panel. */
+/* "մեկնաբանությունները" is one 19-letter word, wider than the box at the
+   default size. Scale it with the panel so it stays whole at every width. */
 :global(html:lang(hy)) .dropZone {
-  font-size: 15px;
+  font-size: clamp(12px, 6.2cqi, 17px);
   padding-inline: 6px;
 }
 

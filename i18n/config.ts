@@ -37,6 +37,16 @@ export const htmlLang: Record<Locale, string> = {
   ar: 'ar',
 };
 
+// Open Graph wants language_TERRITORY.
+export const ogLocale: Record<Locale, string> = {
+  en: 'en_US',
+  hy: 'hy_AM',
+  ru: 'ru_RU',
+  zh: 'zh_CN',
+  es: 'es_ES',
+  ar: 'ar_AR',
+};
+
 export const dir = (locale: Locale): 'ltr' | 'rtl' =>
   locale === 'ar' ? 'rtl' : 'ltr';
 

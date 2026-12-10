@@ -6,8 +6,8 @@ import SiteShell from "@/components/SiteShell";
 // can't borrow one: it renders the shell itself. English, since an unknown URL
 // doesn't say which language the visitor wanted.
 export const metadata: Metadata = {
+  // Next adds robots noindex to this page itself.
   title: "Page not found | Zoomment",
-  robots: { index: false },
 };
 
 export default function GlobalNotFound() {

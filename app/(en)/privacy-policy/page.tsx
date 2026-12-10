@@ -1,6 +1,19 @@
+import type { Metadata } from "next";
 import { Typography } from "antd";
+import { openGraphBase } from "@/app/shared-metadata";
 import Title from "antd/es/typography/Title";
 import Paragraph from "antd/es/typography/Paragraph";
+
+const title = "Privacy Policy | Zoomment";
+const description =
+  "What Zoomment collects when you comment or connect a site, why, how long it is kept, and how to have it deleted.";
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical: "/privacy-policy" },
+  openGraph: { ...openGraphBase, title, description, url: "/privacy-policy" },
+};
 
 const PrivacyPolicy = () => {
   return (

@@ -2,9 +2,9 @@ import type { Dictionary } from './en';
 
 const es: Dictionary = {
   meta: {
-    title: 'Zoomment: comentarios gratis y de código abierto para cualquier sitio web',
+    title: 'Zoomment: comentarios gratis y de código abierto para tu web',
     description:
-      'Añade comentarios a un sitio estático, un blog o una aplicación web con un solo fragmento de código. Tus lectores no necesitan cuenta de GitHub. Sin anuncios, sin planes de pago, de código abierto.',
+      'Añade comentarios a tu sitio, blog o app web con un solo fragmento de código. Sin cuenta de GitHub, sin anuncios, sin planes de pago. Código abierto.',
   },
 
   nav: {
@@ -107,7 +107,7 @@ const es: Dictionary = {
     meta: {
       title: 'Qué hace Zoomment | Zoomment',
       description:
-        'Comentarios, respuestas, reacciones con emoji, visitas, avisos por correo y un feed RSS, en un solo fragmento gratis y de código abierto. Modera desde el propio widget.',
+        'Comentarios, respuestas, reacciones, visitas, avisos por correo y RSS en un solo fragmento gratis y de código abierto. Modera desde el widget.',
     },
     title: 'Ventajas',
     intro:

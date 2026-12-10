@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import { openGraphImage } from '@/app/shared-metadata';
-import { htmlLang, localePath, locales, type Locale } from './config';
+import { openGraphBase } from '@/app/shared-metadata';
+import { htmlLang, localePath, locales, ogLocale, type Locale } from './config';
 
 /**
  * Title, description and hreflang links for a page that exists in every
@@ -23,7 +23,9 @@ export const translatedPageMetadata = (
     },
   },
   openGraph: {
-    ...openGraphImage,
+    ...openGraphBase,
+    locale: ogLocale[locale],
+    alternateLocale: locales.filter((l) => l !== locale).map((l) => ogLocale[l]),
     title,
     description,
     url: localePath(locale, path),

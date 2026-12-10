@@ -29,7 +29,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       // https://zoomment.com rather than https://zoomment.com/, like before.
       const url = (l: (typeof locales)[number]) =>
         `${BASE_URL}${localePath(l, path)}`.replace(/\/$/, '');
-      const languages = Object.fromEntries(locales.map((l) => [htmlLang[l], url(l)]));
+      const languages = {
+        ...Object.fromEntries(locales.map((l) => [htmlLang[l], url(l)])),
+        'x-default': url('en'),
+      };
       return locales.map((locale) => ({
         url: url(locale),
         alternates: { languages },
@@ -47,6 +50,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     },
     ...postEntries,
+    {
+      url: `${BASE_URL}/privacy-policy`,
+      changeFrequency: 'yearly',
+      priority: 0.3,
+    },
   ];
 }
 
