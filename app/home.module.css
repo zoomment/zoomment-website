@@ -114,7 +114,10 @@
 .b2 {
   align-self: flex-end;
   font-size: 26px;
-  padding: 16px 26px;
+  line-height: 1;
+  /* The bubble fills the top ~76% of the box (the tail takes the rest) and
+     centres at ~39% of its height, so the bottom padding carries the tail. */
+  padding: 19px 28px 31px;
   animation-delay: 300ms;
 }
 .b3 {
