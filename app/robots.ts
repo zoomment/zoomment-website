@@ -9,3 +9,6 @@ export default function robots(): MetadataRoute.Robots {
     sitemap: 'https://zoomment.com/sitemap.xml',
   };
 }
+
+// Built once at build time (static export).
+export const dynamic = 'force-static';

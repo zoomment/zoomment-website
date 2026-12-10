@@ -6,6 +6,18 @@ import { body, display, lettering } from "./fonts";
 import "normalize.css";
 import "./globals.css";
 
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://cdn.zoomment.com",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https:",
+  "font-src 'self' data:",
+  "connect-src 'self' https://api.zoomment.com",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join("; ");
+
 export const metadata: Metadata = {
   title: "Zoomment: free, open-source comments for any website",
   description:
@@ -29,6 +41,11 @@ export default function RootLayout({
       data-mode="light"
       className={`${body.variable} ${display.variable} ${lettering.variable}`}
     >
+      <head>
+        {/* Static hosts like GitHub Pages can't send headers, so the policy
+            ships in the page. frame-ancestors only works as a header (vercel.json). */}
+        <meta httpEquiv="Content-Security-Policy" content={CSP} />
+      </head>
       <body>
         <Header />
         <main style={{ minHeight: "calc(100vh - 68px)" }}>{children}</main>
