@@ -17,6 +17,7 @@ Everything about the widget is set with `data-` attributes on the `<div id="zoom
   data-gravatar="monsterid"
   data-emotions="❤️,😀,🪄,🥸,💡,🤔,💩,😢"
   data-visitors="true"
+  data-ignore-language="true"
 ></div>
 <script src="https://cdn.zoomment.com/zoomment.min.js"></script>
 ```
