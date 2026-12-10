@@ -26,12 +26,12 @@ Zoomment adds comments to any website through one `<div>` and one `<script>` tag
 - **Install:** copy the embed snippet from the homepage, then configure it with `data-*` attributes: `data-theme` (light/dark), `data-language`, `data-gravatar` (avatar style), `data-emotions` (comma-separated reaction emoji) and `data-visitors` (show view counts). The full reference is the configuration guide at `/blog/guide-zoomment-widget-configuration`.
 - **Sign-in:** email magic link (`/auth`); there are no passwords.
 - **Dashboard (`/dashboard`):** a list of sites; for each site, a Comments tab and a Pages tab; per-site actions for getting the RSS feed and deleting the site; adding a site (`/dashboard/add`); account settings; and an admin view with a users list for privileged roles.
-- **Content:** integration guides for specific platforms and opinion articles live in `_posts/` and are served at `/blog`. Comment RSS feeds are served per domain at `/rss/[domain]`.
+- **Content:** integration guides for specific platforms and opinion articles live in `_posts/` and are served at `/blog`. Comment RSS feeds are served by the API at `/api/rss/<domain>`.
 - **The homepage runs the live widget itself**, so a visitor can see and try the real product right away.
 
 ## Capabilities and Constraints
 
-- Next.js (app router plus a `pages/` RSS route) on React 18, Ant Design 6 and Roboto via `next/font`. The API lives at `NEXT_PUBLIC_API_URL`.
+- Next.js (app router) on React 18, Ant Design 6 and Roboto via `next/font`. The API lives at `NEXT_PUBLIC_API_URL`.
 - Self-hosting is supported and may be offered to users.
 - Undecided: whether the "Beta" label stays, and whether Ant Design is a lasting commitment. Neither is binding yet.
 

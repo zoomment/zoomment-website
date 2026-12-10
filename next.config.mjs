@@ -1,6 +1,6 @@
 const isDev = process.env.NODE_ENV !== 'production';
 
-// Origin of the API (from NEXT_PUBLIC_API_URL), used by the RSS route.
+// Origin of the API (from NEXT_PUBLIC_API_URL), allowed for the live widget in development.
 const apiOrigin = (() => {
   try {
     return new URL(process.env.NEXT_PUBLIC_API_URL ?? '').origin;

@@ -55,8 +55,21 @@ html {
   scrollbar-color: var(--ink) var(--paper);
 }
 
+/* Halftone lives in the page margins only, like the gutter of a printed comic
+   page. Everything inside the content column sits on plain paper, so text never
+   reads over a dot grid. Narrower than the column: no dots at all. */
 body {
-  background: var(--dots-cyan), var(--paper);
+  --band: calc(var(--container) / 2);
+  background:
+    linear-gradient(
+      to right,
+      transparent calc(50% - var(--band) - 56px),
+      var(--paper) calc(50% - var(--band)),
+      var(--paper) calc(50% + var(--band)),
+      transparent calc(50% + var(--band) + 56px)
+    ),
+    var(--dots-cyan),
+    var(--paper);
   color: var(--ink);
   font-family: var(--font-body), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
