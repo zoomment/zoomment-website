@@ -1,6 +1,6 @@
 const isDev = process.env.NODE_ENV !== 'production';
 
-// Origin of the API the dashboard talks to (from NEXT_PUBLIC_API_URL).
+// Origin of the API (from NEXT_PUBLIC_API_URL), used by the RSS route.
 const apiOrigin = (() => {
   try {
     return new URL(process.env.NEXT_PUBLIC_API_URL ?? '').origin;
@@ -36,22 +36,19 @@ const commonHeaders = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
 ];
 
-// Signed-in areas must never be framed (clickjacking).
-const noFrameHeaders = [
-  { key: 'Content-Security-Policy', value: buildCsp({ frameAncestors: "'none'" }) },
-  { key: 'X-Frame-Options', value: 'DENY' },
-];
-
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   async headers() {
+    return [{ source: '/:path*', headers: commonHeaders }];
+  },
+  // The account area is gone: owners manage their site from the widget itself.
+  // Old bookmarks and emailed sign-in links land on the homepage.
+  async redirects() {
     return [
-      { source: '/:path*', headers: commonHeaders },
-      // Later entries override earlier ones for the same header key.
-      { source: '/dashboard', headers: noFrameHeaders },
-      { source: '/dashboard/:path*', headers: noFrameHeaders },
-      { source: '/auth', headers: noFrameHeaders },
-      { source: '/auth/:path*', headers: noFrameHeaders },
+      { source: '/dashboard/:path*', destination: '/', permanent: false },
+      { source: '/dashboard', destination: '/', permanent: false },
+      { source: '/auth/:path*', destination: '/', permanent: false },
+      { source: '/auth', destination: '/', permanent: false },
     ];
   },
 };

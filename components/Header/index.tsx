@@ -3,13 +3,11 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import Profile from '@/components/Profile';
 import styles from './Header.module.css';
 
 const LINKS = [
   { href: '/benefits', label: 'Benefits' },
   { href: '/blog', label: 'Blog' },
-  { href: '/donate', label: 'Donate' },
   { href: 'https://github.com/zoomment', label: 'GitHub', external: true },
 ];
 
@@ -37,9 +35,13 @@ const Header = () => {
             </Link>
           ))}
         </nav>
-        <div className={styles.profile}>
-          <Profile />
-        </div>
+        <Link
+          href="/donate"
+          className={styles.donate}
+          aria-current={pathname?.startsWith('/donate') ? 'page' : undefined}
+        >
+          Donate
+        </Link>
       </div>
     </header>
   );

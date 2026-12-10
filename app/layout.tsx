@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { AuthProvider } from "@/contexts/AuthContext";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { openGraphImage } from "./shared-metadata";
@@ -31,11 +30,9 @@ export default function RootLayout({
       className={`${body.variable} ${display.variable} ${lettering.variable}`}
     >
       <body>
-        <AuthProvider>
-          <Header />
-          <main style={{ minHeight: "calc(100vh - 68px)" }}>{children}</main>
-          <Footer />
-        </AuthProvider>
+        <Header />
+        <main style={{ minHeight: "calc(100vh - 68px)" }}>{children}</main>
+        <Footer />
       </body>
     </html>
   );

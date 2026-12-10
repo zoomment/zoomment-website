@@ -76,8 +76,35 @@
   color: var(--ink);
 }
 
-.profile {
+/* The one filled button in the header: support is the only "account" ask. */
+.donate {
   flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 1px 20px 0;
+  background: var(--magenta);
+  color: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font-family: var(--font-display), sans-serif;
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-decoration: none;
+  transition: transform 180ms var(--ease-out), background-color 180ms var(--ease-out);
+}
+.donate:hover,
+.donate[aria-current='page'] {
+  background: var(--magenta-deep);
+  color: #fff;
+}
+.donate:hover {
+  transform: rotate(-2deg);
+}
+.donate:active {
+  transform: scale(0.96);
 }
 
 @media (max-width: 480px) {
@@ -96,13 +123,12 @@
     height: auto;
     gap: 0 16px;
   }
-  .brand,
-  .profile {
+  .brand {
     min-height: 60px;
     display: flex;
     align-items: center;
   }
-  .profile {
+  .donate {
     margin-left: auto;
   }
   .nav {
